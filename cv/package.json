@@ -1,0 +1,11 @@
+{
+  "name": "cv-ruben-romero",
+  "private": true,
+  "type": "module",
+  "description": "CV de Ruben Romero Ramos: HTML -> PDF (A4) con Chromium headless",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "@sparticuz/chromium": "*",
+    "puppeteer-core": "*"
+  }
+}
