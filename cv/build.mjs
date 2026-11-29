@@ -32,19 +32,22 @@ const browser = await puppeteer.launch({
 const page = await browser.newPage();
 await page.goto(pathToFileURL(html).href, { waitUntil: 'networkidle0' });
 await page.evaluate(() => document.fonts.ready);
+await page.waitForFunction(() => window.__paged === true);
 
 // Comprobación: ninguna página debe desbordarse
 const overflow = await page.evaluate(() =>
   [...document.querySelectorAll('.page')].map((p, i) => {
     const r = p.getBoundingClientRect();
-    const cols = [...p.querySelectorAll('aside, main')];
+    const cols = [...p.querySelectorAll('aside, main .flow')];
     return cols.map(c => {
-      const last = c.lastElementChild?.getBoundingClientRect();
-      return { page: i + 1, col: c.tagName, freeMm: last ? +(((r.bottom - 9 * 3.7795) - last.bottom) / 3.7795).toFixed(1) : null };
+      const last = (c.classList.contains('flow') ? c : c.lastElementChild)?.getBoundingClientRect();
+      return { page: i + 1, col: c.tagName, freeMm: last ? +(((r.bottom - 10.5 * 3.7795) - last.bottom) / 3.7795).toFixed(1) : null };
     });
   }).flat()
 );
 console.table(overflow);
+const leftover = await page.evaluate(() => document.getElementById('source').children.length);
+if (leftover) console.warn('AVISO: bloques sin colocar:', leftover);
 
 await page.emulateMediaType('print');
 await page.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true });

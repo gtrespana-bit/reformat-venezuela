@@ -35,8 +35,8 @@
   html, body { background: #8d939b; }
   body {
     font-family: "Inter", sans-serif;
-    font-size: 8.4pt;
-    line-height: 1.45;
+    font-size: 8.25pt;
+    line-height: 1.43;
     font-variant-numeric: lining-nums;
     color: var(--text);
     -webkit-print-color-adjust: exact;
@@ -179,7 +179,7 @@
 
   .skills { list-style: none; }
   .skills li {
-    position: relative; padding: 1.15mm 0 1.15mm 4mm; color: var(--ink); font-size: 8.1pt; line-height: 1.35;
+    position: relative; padding: 1.05mm 0 1.05mm 4mm; color: var(--ink); font-size: 8.1pt; line-height: 1.35;
     border-bottom: 0.2mm dashed #ddd4c4;
   }
   .skills li:last-child { border-bottom: 0; }
@@ -236,7 +236,7 @@
     content: ""; position: absolute; left: 0.85mm; top: 1.5mm; bottom: 0; width: 0.3mm;
     background: linear-gradient(var(--gold-soft), var(--line));
   }
-  .job { position: relative; margin-bottom: 4.6mm; }
+  .job { position: relative; margin-bottom: 4mm; }
   .job::before {
     content: ""; position: absolute; left: -5.2mm; top: 1mm; width: 2mm; height: 2mm; border-radius: 50%;
     background: #fff; border: 0.5mm solid var(--gold);
@@ -280,6 +280,54 @@
     font-family: "Cormorant"; font-style: italic; font-size: 11.5pt; color: var(--navy-2); text-align: center;
   }
   .closing small { display:block; font-family: "Inter"; font-style: normal; font-size: 6.6pt; letter-spacing: 0.86pt; text-transform: uppercase; color: var(--muted); margin-top: 1.2mm; }
+
+  /* ---------- v2 additions ---------- */
+  .tagline { font-size: 12pt; }
+  .process { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2mm; margin-top: 3.4mm; }
+  .step {
+    position: relative; border: 0.25mm solid var(--line); background: #fcfbf8; border-radius: 1mm;
+    padding: 2.1mm 2.6mm 2.2mm 2.6mm; border-top: 0.8mm solid var(--gold);
+  }
+  .step .num { display: inline; font-family: "Cormorant"; font-weight: 700; font-size: 13pt; line-height: 1; color: var(--gold); font-variant-numeric: lining-nums; }
+  .step b { font-size: 7.9pt; font-weight: 700; color: var(--navy); margin-left: 1.2mm; letter-spacing: .2pt; }
+  .step span { display: block; font-size: 7.25pt; color: var(--muted); line-height: 1.36; margin-top: .9mm; }
+  .process-cap { font-size: 7pt; font-weight: 700; letter-spacing: .9pt; text-transform: uppercase; color: var(--gold-ink); margin-top: 3.8mm; }
+
+  .featured {
+    margin-top: 1.8mm; border: 0.25mm solid #e6dccb; border-left: 0.9mm solid var(--navy);
+    background: #f8f6f1; border-radius: 0 1mm 1mm 0; padding: 2.2mm 3mm 2.3mm;
+  }
+  .featured .lbl { font-size: 6.6pt; font-weight: 700; letter-spacing: .85pt; text-transform: uppercase; color: var(--gold-ink); }
+  .featured p { font-size: 8pt; color: var(--text); margin-top: .6mm; line-height: 1.45; }
+  .featured p strong { color: var(--ink); font-weight: 600; }
+
+  .swgroup { margin-bottom: 3.2mm; }
+  .swgroup small { display: block; font-size: 6.6pt; font-weight: 700; letter-spacing: .85pt; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 1.4mm; }
+  .tags span.strong { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .devbox {
+    margin-top: 1mm; background: var(--navy); color: #dfe5ee; border-radius: 1.2mm; padding: 4mm 4mm 4.2mm;
+    border-left: 1mm solid var(--gold);
+  }
+  .devbox .lbl { font-size: 6.6pt; font-weight: 700; letter-spacing: .85pt; text-transform: uppercase; color: var(--gold-soft); }
+  .devbox h4 { font-family: "Cormorant"; font-weight: 600; font-size: 14pt; line-height: 1.1; color: #fff; margin: 1.2mm 0 1.6mm; }
+  .devbox p { font-size: 7.6pt; line-height: 1.45; }
+  .devbox ul { list-style: none; margin-top: 1.8mm; }
+  .devbox li { font-size: 7.4pt; line-height: 1.4; padding-left: 3mm; position: relative; margin-bottom: .6mm; }
+  .devbox li::before { content: ""; position: absolute; left: 0; top: 1.5mm; width: 1.1mm; height: 1.1mm; background: var(--gold); transform: rotate(45deg); }
+
+  main .flow > * { break-inside: avoid; }
+  .job .bullets li { margin-bottom: .75mm; }
+  .cont { font-weight: 500; letter-spacing: .4pt; color: var(--muted); text-transform: none; font-size: 7.6pt; }
+  .timeline-gap { height: 0; }
+  #source { display: none; }
+  .flow > .sec-title:not(:first-child) { margin-top: 5mm; }
+  .flow > .timeline + .sec-title { margin-top: 1mm; }
+  .closing { margin-top: 5mm; }
+  .job.contd::before { background: #fff; border-color: var(--line); }
+  .contd-head { font-size: 7.4pt; font-weight: 600; color: var(--muted); letter-spacing: .3pt; margin-bottom: 1mm; }
+  .roles li { margin-bottom: 1.1mm; }
+  .roles li i { font-style: normal; color: var(--gold-ink); font-weight: 600; font-size: 7.4pt; }
 </style>
 </head>
 <body>
@@ -297,6 +345,147 @@
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2" stroke-linecap="round"/></symbol>
 </svg>
 
+
+<!-- =====================================================================
+     CONTENIDO PRINCIPAL (se reparte automáticamente entre las páginas)
+     ===================================================================== -->
+<div id="source">
+
+  <div class="sec-title"><span class="n">01</span>Perfil profesional</div>
+  <p class="profile">
+    <strong>Encargado y jefe de obra con más de 20 años de experiencia</strong> en edificación, rehabilitación,
+    reformas integrales, interiorismo y acondicionamiento de locales comerciales, con formación técnica de
+    <strong>Técnico Superior en Electricidad y Electrónica</strong> y <strong>PRL 60 h</strong>. Domina el ciclo
+    completo de la obra: diagnóstico técnico, diseño de interiores y <strong>modelado 3D</strong>, <strong>mediciones y
+    presupuestos por capítulos y partidas</strong>, comparativos de ofertas y negociación con proveedores,
+    planificación, replanteos, coordinación de oficios y subcontratas, y <strong>control de calidad, costes y plazos</strong>
+    hasta la entrega. Ha dirigido equipos de <strong>hasta 20 personas</strong> en Clece, Reformas Varada y
+    Lanzarote Reformas y Instalaciones, y ha fundado dos empresas de reformas. Maneja <strong>AutoCAD, Presto y CYPE</strong>
+    y ha desarrollado su propio software de presupuestación.
+  </p>
+  <div class="process-cap">Gestión integral del ciclo de obra</div>
+  <div class="process">
+    <div class="step"><span class="num">01</span><b>Diagnóstico</b><span>Toma de datos y medidas, estado de soportes, humedades e instalaciones.</span></div>
+    <div class="step"><span class="num">02</span><b>Diseño</b><span>Planos en AutoCAD, interiorismo, modelado 3D y renders para el cliente.</span></div>
+    <div class="step"><span class="num">03</span><b>Presupuesto</b><span>Mediciones y presupuesto por capítulos y partidas; análisis de precios.</span></div>
+    <div class="step"><span class="num">04</span><b>Compras</b><span>Proveedores, comparativos de ofertas, selección de materiales y acopios.</span></div>
+    <div class="step"><span class="num">05</span><b>Ejecución</b><span>Planificación (Gantt), replanteos, oficios y subcontratas, PRL.</span></div>
+    <div class="step"><span class="num">06</span><b>Entrega</b><span>Pruebas antes de cerrar, control de acabados y entrega documentada.</span></div>
+  </div>
+
+  <div class="sec-title" data-group="exp"><span class="n">02</span>Experiencia profesional</div>
+
+  <article class="job current">
+    <div class="job-head"><h3 class="job-title">Fundador · Director Técnico y Jefe de Obra</h3><span class="date">Abr 2025 – Actualidad</span></div>
+    <div class="company"><b>RemodelaT Venezuela</b><span class="sep">|</span>Carabobo y Caracas, Venezuela<span class="sep">|</span>remodelat.net</div>
+    <div class="meta"><span>Empresa propia</span><span>Equipo propio de 8 operarios</span><span>Oficios y subcontratas</span></div>
+    <p class="summary">Rehabilitación y reforma integral de viviendas de alto standing y acondicionamiento de locales comerciales: del diagnóstico técnico a la entrega con garantía por partidas.</p>
+    <ul class="bullets">
+      <li><strong>Diagnóstico técnico previo:</strong> toma de datos y medidas, estado de soportes, humedades, pendientes, instalaciones existentes, accesos y logística de obra.</li>
+      <li><strong>Diseño de interiores y redistribución de espacios:</strong> planos en AutoCAD, modelado 3D y renders para validar la propuesta con el cliente antes de ejecutar.</li>
+      <li><strong>Mediciones y presupuestos por capítulos y partidas</strong> (demoliciones, albañilería, fontanería, electricidad, impermeabilización, pavimentos, revestimientos y carpintería), con descripción técnica de cada unidad de obra según CTE y normas UNE-EN.</li>
+      <li><strong>Especificación de materiales según su uso</strong> (adhesivos C2 TE, morteros de rejuntado, porcelánicos, sistemas de nivelación), búsqueda de proveedores, comparativos de ofertas y negociación de precios.</li>
+      <li><strong>Planificación y organización de la obra:</strong> cronograma (Gantt), compras y acopios, protección del inmueble y zonas comunes, gestión de escombros y coordinación de oficios.</li>
+      <li><strong>Control de producción y calidad:</strong> supervisión de replanteos, plomos, niveles, pendientes, encuentros y sellados; pruebas de estanqueidad y de instalaciones antes de cerrar; registro fotográfico de fases críticas.</li>
+    </ul>
+    <div class="featured">
+      <div class="lbl">Obra destacada · Vivienda unifamiliar de lujo, Guataparo (Valencia)</div>
+      <p><strong>Traslado integral de cocina a una nueva estancia:</strong> desmontaje, cierre de huecos con fábrica de bloque de 20 cm y enfoscado, nuevo trazado de las instalaciones eléctricas y de fontanería, sustitución del termo eléctrico por ACS con <strong>energía solar térmica</strong>, nivelación con autonivelante y <strong>pavimento continuo de epoxi</strong>, estantería flotante con iluminación LED integrada y electrodomésticos integrados.</p>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="job-head"><h3 class="job-title">Propietario · Jefe de Obra</h3><span class="date">Dic 2022 – 2025</span></div>
+    <div class="company"><b>Reformas Lanzarote</b><span class="sep">|</span>Lanzarote, España<span class="sep">|</span>Reformas y rehabilitación</div>
+    <div class="meta"><span>Empresa propia</span><span>Dirección técnica y económica</span></div>
+    <ul class="bullets">
+      <li><strong>Dirección técnica y económica</strong> de obras de reforma integral y rehabilitación, y gestión global de la empresa (compaginada con Clece hasta 2023).</li>
+      <li><strong>Estudio de cada actuación:</strong> visita técnica, levantamiento de medidas, diseño de la solución y documentación gráfica con planos en AutoCAD y modelos 3D.</li>
+      <li><strong>Presupuestos detallados por partidas;</strong> búsqueda de proveedores, petición de ofertas y comparativos de precios para optimizar costes y margen.</li>
+      <li><strong>Selección de materiales y acabados con el cliente;</strong> planificación de compras, acopios y entrada de oficios y subcontratas.</li>
+      <li><strong>Control de ejecución, calidad, costes reales frente a presupuesto y plazos</strong> hasta la recepción de la obra por el cliente.</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="job-head"><h3 class="job-title">Encargado de Obra</h3><span class="date">Ene 2022 – Abr 2023</span></div>
+    <div class="company"><b>Clece</b><span class="sep">|</span>España<span class="sep">|</span>Servicios e ingeniería</div>
+    <ul class="bullets">
+      <li><strong>Organización y control de la producción:</strong> planificación de tajos, asignación de personal y seguimiento diario de la ejecución conforme a planos.</li>
+      <li><strong>Mediciones, presupuestos y propuesta de soluciones técnicas;</strong> petición y comparativa de ofertas de proveedores, selección de materiales, pedidos y control de acopios.</li>
+      <li><strong>Calidad, plazos y seguridad:</strong> verificación de los trabajos y cumplimiento del Plan de Seguridad y Salud y de la normativa de PRL.</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="job-head"><h3 class="job-title">Encargado de Obra</h3><span class="date">Feb 2021 – Dic 2021</span></div>
+    <div class="company"><b>Reformas Varada</b><span class="sep">|</span>España<span class="sep">|</span>Construcción</div>
+    <div class="meta"><span>Mando intermedio</span><span>11–20 personas a cargo</span><span>Reporte a Dirección General</span></div>
+    <ul class="bullets">
+      <li><strong>Dirección de producción</strong> con equipos de 11 a 20 operarios y coordinación de varias subcontratas y oficios, con control diario de trabajos y personal.</li>
+      <li><strong>Atención técnica al cliente final:</strong> toma de requisitos, diseño de la propuesta e interiorismo, planos de obra y diseño 3D con renderizado.</li>
+      <li><strong>Replanteos, mediciones y presupuestos de ejecución;</strong> presupuestos de materiales con comparativos de ofertas dentro del margen objetivo de la empresa.</li>
+      <li><strong>Gestión de compras:</strong> pedidos de material, recepción en obra y control de acopios.</li>
+      <li><strong>Control de calidad y cumplimiento</strong> de plazos, normativa vigente y PRL; instalaciones y reparaciones eléctricas.</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="job-head"><h3 class="job-title">Encargado de Obra de Edificación</h3><span class="date">Sep 2019 – Oct 2020</span></div>
+    <div class="company"><b>Clece</b><span class="sep">|</span>España<span class="sep">|</span>Ingeniería</div>
+    <div class="meta"><span>Reporte a Dirección de Área</span></div>
+    <ul class="bullets">
+      <li><strong>Inspección técnica de un edificio de gran superficie:</strong> diagnóstico de patologías eléctricas y estructurales y marcado de desperfectos en planos.</li>
+      <li><strong>Definición de partidas de reparación, mediciones y presupuestos;</strong> comparativos de proveedores y pedidos de material dentro del margen exigido.</li>
+      <li><strong>Coordinación de subcontratas y personal de obra</strong>, con control diario de la producción y de la calidad de los trabajos.</li>
+      <li><strong>Seguimiento de plazos y PRL;</strong> reparaciones eléctricas y adecuación de las instalaciones a la normativa vigente (REBT).</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="job-head"><h3 class="job-title">Encargado de Obra</h3><span class="date">Dic 2017 – Dic 2020</span></div>
+    <div class="company"><b>Lanzarote Reformas y Instalaciones</b><span class="sep">|</span>Lanzarote, España<span class="sep">|</span>Reformas e instalaciones</div>
+    <div class="meta"><span>Mando intermedio</span><span>11–20 personas a cargo</span><span>Reporte a Dirección General</span></div>
+    <ul class="bullets">
+      <li><strong>Estudio de obra y planificación por fases</strong> (planning), con asignación de recursos y control de plazos de ejecución.</li>
+      <li><strong>Lectura, interpretación y elaboración de planos;</strong> proyectos 3D y diseño de interiores para que el cliente visualizara el resultado final antes de empezar.</li>
+      <li><strong>Mediciones previas, de seguimiento y finales</strong> y presupuestos de ejecución; cuantificación de materiales, búsqueda de proveedores, comparativos de precios y compras.</li>
+      <li><strong>Dirección de equipos de trabajo</strong> y control individualizado de cada obra y de su personal.</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <div class="job-head"><h3 class="job-title">Encargado de Mantenimiento</h3><span class="date">May 2014 – Oct 2017</span></div>
+    <div class="company"><b>Virgin Active / Nuffield Health</b><span class="sep">|</span>Edimburgo, Reino Unido<span class="sep">|</span>Centros deportivos</div>
+    <div class="meta"><span>3 años y 5 meses</span><span>Reporte a Dirección de Área</span><span>Entorno en inglés</span></div>
+    <ul class="bullets">
+      <li><strong>Mantenimiento integral del edificio:</strong> instalación, reparación y mantenimiento preventivo y correctivo de instalaciones eléctricas, mecánicas, ascensores, ventilación, automatización y alarmas.</li>
+      <li><strong>Instalaciones hidráulicas, piscinas y equipos:</strong> control de calidad del agua según normativa, bombas y grupos de presión, motores y transformadores mono y trifásicos.</li>
+      <li><strong>Climatización y refrigeración (HVAC)</strong>, energía solar fotovoltaica y trabajos en altura; gestión de pedidos, proveedores y stock de material.</li>
+    </ul>
+  </article>
+
+  <article class="job compact">
+    <div class="job-head"><h3 class="job-title">Trayectoria técnica anterior</h3><span class="date">2005 – 2019</span></div>
+    <ul class="bullets roles">
+      <li><strong>Técnico de Mantenimiento Electromecánico</strong> · Apartamentos Arena Dorada · <i>jun–oct 2019</i> — mantenimiento preventivo y correctivo de instalaciones eléctricas, mecánicas, hidráulicas y piscinas.</li>
+      <li><strong>Electricista Industrial</strong> · SICE · <i>ene–jun 2019</i> — instalación y reparación del alumbrado público de Playa Honda (Lanzarote), cableado y cuadros eléctricos.</li>
+      <li><strong>Técnico y Jefe de Mantenimiento Eléctrico Industrial</strong> · FerroAtlántica · <i>2014 y 2018</i> — mantenimiento eléctrico preventivo y correctivo en planta industrial.</li>
+      <li><strong>Oficial de Albañilería</strong> · Construcciones LAN y Construcciones Joselanz · <i>2005–2010</i> — fábricas, enfoscados, solados y alicatados.</li>
+    </ul>
+  </article>
+
+  <div class="sec-title"><span class="n">03</span>Actividad empresarial complementaria</div>
+  <div class="side-note">
+    <div class="job-head"><h3 class="job-title">Director de Ventas, Importación y Exportación</h3><span class="date">Dic 2006 – Actualidad</span></div>
+    <div class="company"><b>JDM Import</b><span class="sep">|</span>Automoción<span class="sep">|</span>Consejo directivo</div>
+    <ul class="bullets">
+      <li>Compra de vehículos en Japón, importación, adaptación a la normativa europea y venta.</li>
+    </ul>
+  </div>
+
+</div>
+
 <!-- ======================= PAGE 1 ======================= -->
 <section class="page">
   <header class="hero">
@@ -305,7 +494,7 @@
       <div>
         <h1 class="name">Ruben Romero Ramos</h1>
         <div class="role">Jefe de Obra &nbsp;·&nbsp; Encargado de Obra</div>
-        <div class="tagline">Reformas integrales, edificación y mantenimiento técnico de instalaciones</div>
+        <div class="tagline">Edificación · Rehabilitación · Reformas integrales · Interiorismo · Instalaciones</div>
       </div>
     </div>
     <div class="contact">
@@ -319,8 +508,8 @@
   <div class="kpis">
     <div class="kpi"><b>20<em>+</em></b><small>Años en el sector</small></div>
     <div class="kpi"><b>20</b><small>Personas dirigidas</small></div>
-    <div class="kpi"><b>3</b><small>Países: ES · UK · VE</small></div>
     <div class="kpi"><b>2</b><small>Empresas de reformas propias</small></div>
+    <div class="kpi"><b>60<em> h</em></b><small>Formación en PRL</small></div>
   </div>
 
   <div class="body">
@@ -328,14 +517,16 @@
       <div class="sec">
         <div class="sec-title">Gestión de obra</div>
         <ul class="skills">
-          <li>Planificación y dirección de obra</li>
-          <li>Coordinación de equipos y subcontratas</li>
-          <li>Presupuestos, mediciones y replanteos</li>
-          <li>Compras y negociación con proveedores</li>
-          <li>Control de costes, calidad y plazos</li>
-          <li>Prevención de riesgos laborales (PRL)</li>
-          <li>Atención y asesoramiento al cliente</li>
-          <li>Lectura e interpretación de planos</li>
+          <li>Planificación y organización de obra</li>
+          <li>Interpretación de planos y replanteos</li>
+          <li>Mediciones y presupuestos por partidas</li>
+          <li>Análisis de precios y comparativos de ofertas</li>
+          <li>Compras, proveedores y gestión de acopios</li>
+          <li>Control de costes y desviaciones</li>
+          <li>Coordinación de oficios y subcontratas</li>
+          <li>Control de calidad y pruebas</li>
+          <li>Plan de Seguridad y Salud · PRL</li>
+          <li>Diseño de interiores y selección de materiales</li>
         </ul>
       </div>
 
@@ -347,9 +538,14 @@
           <span>Formación Profesional de Grado Superior</span>
         </div>
         <div class="edu">
-          <div class="yr">Formación complementaria</div>
+          <div class="yr">Prevención de riesgos</div>
+          <b>PRL en Construcción · 60 horas</b>
+          <span>Nivel básico de prevención</span>
+        </div>
+        <div class="edu">
+          <div class="yr">Complementaria</div>
           <b>Curso de HVAC</b>
-          <span>Calefacción, ventilación, aire acondicionado y sistemas de refrigeración</span>
+          <span>Calefacción, ventilación, climatización y refrigeración</span>
         </div>
       </div>
 
@@ -362,67 +558,13 @@
         <div class="lang">
           <div class="row"><b>Inglés</b><i>Alto</i></div>
           <div class="dots"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u></u></div>
-          <p>Más de 3 años de experiencia laboral en Edimburgo (Reino Unido).</p>
+          <p>Más de 3 años trabajando en Edimburgo (Reino Unido).</p>
         </div>
       </div>
-
-
     </aside>
-
-    <main>
-      <div class="sec">
-        <div class="sec-title"><span class="n">01</span>Perfil profesional</div>
-        <p class="profile">
-          <strong>Jefe y encargado de obra con más de 20 años de trayectoria</strong> en construcción, reformas integrales,
-          edificación y mantenimiento técnico. Une la <strong>visión de empresario</strong> —ha fundado y dirigido sus propias
-          empresas de reformas en España y Venezuela— con una <strong>sólida base técnica</strong> en electricidad, instalaciones
-          y mantenimiento electromecánico. Experiencia dirigiendo <strong>equipos de hasta 20 personas</strong> y varias
-          subcontratas, con control integral de presupuestos, compras, plazos, calidad y PRL. Ha trabajado para compañías
-          de referencia como <strong>Clece, SICE, FerroAtlántica y Virgin Active / Nuffield Health</strong> (Reino Unido).
-          Inglés de nivel alto.
-        </p>
-        <div class="pillars">
-          <div class="pillar"><b>Dirección de obra de principio a fin</b><span>Del diagnóstico y el presupuesto a la entrega con acabados controlados.</span></div>
-          <div class="pillar"><b>Liderazgo de equipos</b><span>Hasta 20 trabajadores y varias subcontratas de forma simultánea.</span></div>
-          <div class="pillar"><b>Perfil técnico en instalaciones</b><span>FP Superior en Electricidad y Electrónica; HVAC, piscinas y fotovoltaica.</span></div>
-          <div class="pillar"><b>Visión de negocio</b><span>Gestión de clientes, márgenes, proveedores y compras como empresario.</span></div>
-        </div>
-      </div>
-
-      <div class="sec">
-        <div class="sec-title"><span class="n">02</span>Experiencia profesional</div>
-        <div class="timeline">
-
-          <article class="job current">
-            <div class="job-head"><h3 class="job-title">Fundador y Director de Obra</h3><span class="date">Abr 2025 – Actualidad</span></div>
-            <div class="company"><b>RemodelaT Venezuela</b><span class="sep">|</span>Venezuela<span class="sep">|</span>Reformas y remodelación</div>
-            <div class="meta"><span>Empresa propia</span><span>Equipo de 8 trabajadores</span></div>
-            <ul class="bullets">
-              <li><strong>Creación y dirección de una empresa de reformas integrales</strong> de viviendas, apartamentos y locales comerciales: cocinas, baños, revestimientos e instalaciones.</li>
-              <li><strong>Desarrollo del negocio:</strong> captación de clientes y posicionamiento de la marca online.</li>
-              <li><strong>Dirección de un equipo propio de 8 trabajadores</strong>, con planificación diaria de tareas, asignación de recursos y seguimiento de cada obra.</li>
-              <li><strong>Diagnóstico técnico previo</strong> de cada inmueble, presupuestos detallados y selección de materiales según su uso.</li>
-              <li><strong>Supervisión de la ejecución y de los acabados</strong>, con control de materiales, costes y plazos hasta la entrega final.</li>
-            </ul>
-          </article>
-
-
-          <article class="job">
-            <div class="job-head"><h3 class="job-title">Propietario y Jefe de Obra</h3><span class="date">Dic 2022 – 2025</span></div>
-            <div class="company"><b>Reformas Lanzarote</b><span class="sep">|</span>Lanzarote, España<span class="sep">|</span>Reformas</div>
-                        <ul class="bullets">
-              <li><strong>Reactivación y gestión integral de su empresa</strong>, compaginada al inicio con Clece.</li>
-              <li><strong>Dirección técnica de obra:</strong> planificación, mediciones, presupuestos y ejecución.</li>
-              <li><strong>Interlocución con clientes, proveedores y gremios</strong>; negociación de precios y seguimiento de materiales, costes, calidad y plazos.</li>
-            </ul>
-          </article>
-
-        </div>
-      </div>
-    </main>
+    <main><div class="flow"></div></main>
   </div>
-
-  <div class="footer"><div class="fl">Curriculum Vitae · 2026</div><div class="fr"><span>Ruben Romero Ramos</span><span class="pg"><b>01</b> / 03</span></div></div>
+  <div class="footer"><div class="fl">Curriculum Vitae · 2026</div><div class="fr"><span>Ruben Romero Ramos</span><span class="pg"></span></div></div>
 </section>
 
 <!-- ======================= PAGE 2 ======================= -->
@@ -431,106 +573,50 @@
   <div class="body">
     <aside>
       <div class="sec">
+        <div class="sec-title">Software</div>
+        <div class="swgroup">
+          <small>Diseño, planos y 3D</small>
+          <div class="tags"><span class="strong">AutoCAD 2D / 3D</span><span>Modelado 3D</span><span>Renderizado</span><span>Diseño de interiores</span></div>
+        </div>
+        <div class="swgroup">
+          <small>Mediciones y presupuestos</small>
+          <div class="tags"><span class="strong">Presto</span><span class="strong">CYPE</span><span>Excel avanzado</span><span>Software propio</span></div>
+        </div>
+        <div class="swgroup">
+          <small>Planificación y gestión</small>
+          <div class="tags"><span>Diagramas de Gantt</span><span>Microsoft Office</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
         <div class="sec-title">Competencias técnicas</div>
         <ul class="skills">
-          <li>Instalaciones eléctricas y cableado</li>
+          <li>Albañilería, solados, alicatados y acabados</li>
+          <li>Impermeabilización y pruebas de estanqueidad</li>
+          <li>Instalaciones eléctricas de baja tensión (REBT)</li>
           <li>Cuadros eléctricos y alumbrado</li>
-          <li>Fontanería e instalaciones de agua</li>
+          <li>Fontanería, saneamiento y ACS</li>
           <li>Climatización, ventilación y refrigeración (HVAC)</li>
-          <li>Piscinas y control de calidad del agua</li>
-          <li>Energía solar fotovoltaica</li>
-          <li>Motores y transformadores mono y trifásicos</li>
-          <li>Bombas de agua y de presión</li>
-          <li>Sistemas de alarma y automatización</li>
+          <li>Energía solar fotovoltaica y térmica</li>
+          <li>Motores, transformadores y grupos de presión</li>
+          <li>Alarmas y automatización</li>
           <li>Mantenimiento preventivo y correctivo</li>
           <li>Trabajos en altura</li>
         </ul>
       </div>
 
       <div class="sec">
-        <div class="sec-title">Herramientas</div>
-        <div class="tags">
-          <span>AutoCAD</span><span>Diseño 3D</span><span>Renderizado</span><span>Planos de obra</span><span>Microsoft Office</span>
-        </div>
-      </div>
-
-      <div class="sec">
         <div class="sec-title">Sectores</div>
         <div class="tags">
-          <span>Reformas integrales</span><span>Edificación</span><span>Locales comerciales</span><span>Viviendas</span>
-          <span>Industria</span><span>Alumbrado público</span><span>Hoteles y apartamentos</span><span>Centros deportivos</span>
+          <span>Edificación</span><span>Rehabilitación</span><span>Reformas integrales</span><span>Interiorismo</span>
+          <span>Locales comerciales</span><span>Residencial de alto standing</span><span>Industria</span>
+          <span>Alumbrado público</span><span>Hoteles y apartamentos</span><span>Centros deportivos</span>
         </div>
       </div>
-
-
     </aside>
-
-    <main>
-      <div class="sec">
-        <div class="sec-title"><span class="n">02</span>Experiencia profesional <span style="font-weight:500;letter-spacing:.4pt;color:var(--muted);text-transform:none;font-size:7.6pt">— continuación</span></div>
-        <div class="timeline">
-
-          <article class="job">
-            <div class="job-head"><h3 class="job-title">Encargado de Obra</h3><span class="date">Ene 2022 – Abr 2023</span></div>
-            <div class="company"><b>Clece</b><span class="sep">|</span>España<span class="sep">|</span>Servicios e ingeniería</div>
-            <ul class="bullets">
-              <li><strong>Coordinación de los trabajos de obra asignados</strong>, organización del personal y seguimiento diario de la ejecución.</li>
-              <li><strong>Control de calidad, plazos y cumplimiento de la normativa</strong> de prevención de riesgos laborales.</li>
-              <li>Desde diciembre de 2022, compaginado con la dirección de Reformas Lanzarote.</li>
-            </ul>
-          </article>
-
-          <article class="job">
-            <div class="job-head"><h3 class="job-title">Encargado de Obra</h3><span class="date">Feb 2021 – Dic 2021</span></div>
-            <div class="company"><b>Reformas Varada</b><span class="sep">|</span>España<span class="sep">|</span>Construcción</div>
-            <div class="meta"><span>Mando intermedio</span><span>11–20 personas a cargo</span><span>Reporte a Dirección General</span></div>
-            <ul class="bullets">
-              <li><strong>Dirección de equipos de hasta 20 personas</strong> y coordinación de varias subcontratas, con control diario de los trabajos realizados y del personal.</li>
-              <li><strong>Trato directo con el cliente final:</strong> toma de necesidades, presupuestos y diseños a medida con planos y renders 3D.</li>
-              <li><strong>Replanteos, mediciones y control de calidad</strong>; cumplimiento de plazos, normativa vigente y PRL, y reparaciones eléctricas generales.</li>
-              <li><strong>Gestión de compras:</strong> petición y comparativa de presupuestos de proveedores para obtener el mejor precio dentro del margen fijado por la empresa; pedidos de material.</li>
-            </ul>
-          </article>
-
-          <article class="job">
-            <div class="job-head"><h3 class="job-title">Encargado de Obra de Edificación</h3><span class="date">Sep 2019 – Oct 2020</span></div>
-            <div class="company"><b>Clece</b><span class="sep">|</span>España<span class="sep">|</span>Ingeniería</div>
-            <div class="meta"><span>Reporte a Dirección de Área</span></div>
-            <ul class="bullets">
-              <li><strong>Inspección técnica de una gran edificación:</strong> detección, registro y marcado en planos de los desperfectos eléctricos y estructurales para su reparación.</li>
-              <li><strong>Gestión de subcontratas y trabajadores de obra</strong>, con control diario de la producción y de la calidad de los trabajos.</li>
-              <li><strong>Presupuestos y compras:</strong> comparativa de ofertas de proveedores dentro del margen exigido y pedidos de material.</li>
-              <li>Supervisión de plazos y PRL; reparaciones eléctricas generales y adaptación a la normativa vigente.</li>
-            </ul>
-          </article>
-
-          <article class="job">
-            <div class="job-head"><h3 class="job-title">Encargado de Obra</h3><span class="date">Dic 2017 – Dic 2020</span></div>
-            <div class="company"><b>Lanzarote Reformas y Instalaciones</b><span class="sep">|</span>Lanzarote, España<span class="sep">|</span>Reformas</div>
-            <div class="meta"><span>Mando intermedio</span><span>11–20 personas a cargo</span><span>Reporte a Dirección General</span></div>
-            <ul class="bullets">
-              <li><strong>Liderazgo de equipos de trabajo</strong> para la ejecución de obras y reformas, con control individualizado de cada obra y de su personal.</li>
-              <li><strong>Estudios de obra y planificación paso a paso</strong> (planning de obra), garantizando el cumplimiento de los plazos establecidos.</li>
-              <li><strong>Mediciones antes, durante y después de la ejecución</strong>; elaboración de presupuestos.</li>
-              <li><strong>Lectura y elaboración de planos y proyectos 3D</strong> para que el cliente visualice el resultado final antes de comenzar.</li>
-              <li>Recuento, medición y compra de materiales a proveedores.</li>
-            </ul>
-          </article>
-
-
-          <article class="job compact">
-            <div class="job-head"><h3 class="job-title">Técnico de Mantenimiento Electromecánico</h3><span class="date">Jun 2019 – Oct 2019</span></div>
-            <div class="company"><b>Apartamentos Arena Dorada</b><span class="sep">|</span>España<span class="sep">|</span>Hostelería</div>
-            <ul class="bullets">
-              <li><strong>Mantenimiento preventivo y correctivo</strong> de las instalaciones eléctricas y mecánicas del complejo.</li>
-              <li>Mantenimiento de piscinas y sistemas del alojamiento; reparaciones generales de todo tipo.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </main>
+    <main><div class="flow"></div></main>
   </div>
-  <div class="footer"><div class="fl">Curriculum Vitae · 2026</div><div class="fr"><span>Ruben Romero Ramos</span><span class="pg"><b>02</b> / 03</span></div></div>
+  <div class="footer"><div class="fl">Curriculum Vitae · 2026</div><div class="fr"><span>Ruben Romero Ramos</span><span class="pg"></span></div></div>
 </section>
 
 <!-- ======================= PAGE 3 ======================= -->
@@ -538,6 +624,29 @@
   <div class="running"><span class="rn">Ruben Romero Ramos</span><span class="rr">Jefe de Obra · Encargado de Obra</span></div>
   <div class="body">
     <aside>
+      <div class="devbox">
+        <div class="lbl">Desarrollo propio</div>
+        <h4>Software de presupuestación de obra</h4>
+        <p>Herramienta diseñada y programada íntegramente por él, que utiliza a diario para presupuestar sus obras.</p>
+        <ul>
+          <li>Presupuestos por capítulos y partidas</li>
+          <li>Descripciones técnicas normalizadas por unidad de obra</li>
+          <li>Unidades de medida, precios unitarios y base de materiales</li>
+          <li>Emisión automática del presupuesto en PDF</li>
+        </ul>
+      </div>
+
+      <div class="sec" style="margin-top:6mm">
+        <div class="sec-title">Normativa de referencia</div>
+        <ul class="skills">
+          <li>CTE · Código Técnico de la Edificación</li>
+          <li>REBT · Reglamento Electrotécnico de Baja Tensión</li>
+          <li>RD 1627/1997 · Seguridad y salud en obras</li>
+          <li>Ley 31/1995 de Prevención de Riesgos Laborales</li>
+          <li>Normas UNE-EN de materiales y colocación</li>
+        </ul>
+      </div>
+
       <div class="sec">
         <div class="sec-title">Otros datos</div>
         <ul class="facts">
@@ -546,105 +655,87 @@
           <li><svg><use href="#i-brief"/></svg>Posibilidad de trabajar como autónomo</li>
           <li><svg><use href="#i-plane"/></svg>Disponibilidad para viajar</li>
           <li><svg><use href="#i-pin"/></svg>Traslado previsto a Galicia</li>
-          <li><svg><use href="#i-clock"/></svg>Jornada completa · Todas las modalidades</li>
+          <li><svg><use href="#i-clock"/></svg>Jornada completa · Incorporación a convenir</li>
         </ul>
-      </div>
-
-
-
-      <div class="sec">
-        <div class="sec-title">Habilidades</div>
-        <ul class="skills">
-          <li>Liderazgo y gestión de personas</li>
-          <li>Organización y planificación</li>
-          <li>Resolución de problemas en obra</li>
-          <li>Negociación con clientes y proveedores</li>
-          <li>Orientación al cliente y a la calidad</li>
-          <li>Autonomía y capacidad de decisión</li>
-        </ul>
-      </div>
-
-      <div class="quote">
-        Disponible para incorporarse a proyectos de obra, reforma y mantenimiento en Galicia.
-        <small>Incorporación a convenir</small>
       </div>
     </aside>
-
-    <main>
-      <div class="sec">
-        <div class="sec-title"><span class="n">02</span>Experiencia profesional <span style="font-weight:500;letter-spacing:.4pt;color:var(--muted);text-transform:none;font-size:7.6pt">— continuación</span></div>
-        <div class="timeline">
-
-
-          <article class="job compact">
-            <div class="job-head"><h3 class="job-title">Electricista Industrial</h3><span class="date">Ene 2019 – Jun 2019</span></div>
-            <div class="company"><b>SICE</b><span class="sep">|</span>Lanzarote, España<span class="sep">|</span>Ingeniería</div>
-            <ul class="bullets">
-              <li><strong>Sustitución, reparación e instalación de luminarias y farolas</strong> del alumbrado público de Playa Honda.</li>
-              <li>Instalación y reparación de cableado nuevo y existente; revisión de cuadros eléctricos.</li>
-            </ul>
-          </article>
-
-          <article class="job compact">
-            <div class="job-head"><h3 class="job-title">Técnico y Jefe de Mantenimiento Eléctrico Industrial</h3><span class="date">Ene 2018 – Jun 2018</span></div>
-            <div class="company"><b>FerroAtlántica</b><span class="sep">|</span>España<span class="sep">|</span>Industria</div>
-            <ul class="bullets">
-              <li><strong>Responsable del mantenimiento eléctrico</strong> de instalaciones industriales: mantenimiento preventivo, correctivo y resolución de averías.</li>
-            </ul>
-          </article>
-
-          <article class="job">
-            <div class="job-head"><h3 class="job-title">Encargado de Mantenimiento</h3><span class="date">May 2014 – Oct 2017</span></div>
-            <div class="company"><b>Virgin Active / Nuffield Health</b><span class="sep">|</span>Edimburgo, Reino Unido<span class="sep">|</span>Centros deportivos</div>
-            <div class="meta"><span>3 años y 5 meses</span><span>Reporte a Dirección de Área</span><span>Entorno en inglés</span></div>
-            <ul class="bullets">
-              <li><strong>Mantenimiento integral del centro:</strong> instalación, reparación y mantenimiento de equipos y sistemas eléctricos, mecánicos, ascensores, ventilación, automatización y alarmas.</li>
-              <li><strong>Mantenimiento preventivo</strong> para garantizar la seguridad de empleados y clientes y los altos estándares de la compañía.</li>
-              <li><strong>Sistemas de agua y piscinas:</strong> pruebas de funcionamiento y control del cumplimiento de los requisitos y normativas de calidad del agua.</li>
-              <li><strong>Motores, transformadores y bombas:</strong> instalación y mantenimiento de equipos monofásicos y trifásicos y de bombas de agua y presión.</li>
-              <li>Climatización y refrigeración (HVAC), energía solar fotovoltaica y trabajos en altura; gestión de pedidos y stock de material.</li>
-            </ul>
-          </article>
-
-          <article class="job compact">
-            <div class="job-head"><h3 class="job-title">Técnico de Mantenimiento Eléctrico</h3><span class="date">Mar 2014 – Jun 2014</span></div>
-            <div class="company"><b>FerroAtlántica</b><span class="sep">|</span>España<span class="sep">|</span>Industria</div>
-            <ul class="bullets">
-              <li>Mantenimiento eléctrico preventivo y correctivo de instalaciones industriales.</li>
-            </ul>
-          </article>
-
-          <article class="job compact">
-            <div class="job-head"><h3 class="job-title">Oficial de Albañilería</h3><span class="date">Ene 2005 – Ene 2010</span></div>
-            <div class="company"><b>Construcciones Joselanz</b> (2008–2010)<span class="sep">|</span><b>Construcciones LAN</b> (2005–2008)</div>
-            <ul class="bullets">
-              <li>Inicio de la trayectoria a pie de obra: ejecución de trabajos de albañilería, base práctica de su posterior labor como encargado.</li>
-            </ul>
-          </article>
-
-        </div>
-      </div>
-
-      <div class="sec">
-        <div class="sec-title"><span class="n">03</span>Actividad empresarial complementaria</div>
-        <div class="side-note">
-          <div class="job-head"><h3 class="job-title">Director de Ventas, Importación y Exportación</h3><span class="date">Dic 2006 – Actualidad</span></div>
-          <div class="company"><b>JDM Import</b><span class="sep">|</span>Automoción<span class="sep">|</span>Consejo directivo</div>
-          <ul class="bullets">
-            <li><strong>Desarrollo comercial:</strong> captación de clientes y proveedores y promoción de la empresa, tanto offline como online.</li>
-            <li><strong>Compra en Japón e importación a Europa:</strong> subastas y compra directa, adaptación a la normativa europea y venta.</li>
-            <li>Coordinación de reparación y mantenimiento; gestión del stock de vehículos, piezas y accesorios.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="closing">
-        Referencias profesionales disponibles a petición
-        <small>Ruben Romero Ramos · 660 324 404 · jdmimportuk@gmail.com</small>
-      </div>
-    </main>
+    <main><div class="flow"></div></main>
   </div>
-  <div class="footer"><div class="fl">Curriculum Vitae · 2026</div><div class="fr"><span>Ruben Romero Ramos</span><span class="pg"><b>03</b> / 03</span></div></div>
+  <div class="footer"><div class="fl">Curriculum Vitae · 2026</div><div class="fr"><span>Ruben Romero Ramos</span><span class="pg"></span></div></div>
 </section>
 
+<script>
+/* Paginación: reparte los bloques de #source entre las columnas principales sin cortar ningún puesto. */
+window.paginate = function () {
+  const MM = 96 / 25.4;
+  const src = [...document.getElementById('source').children];
+  const pages = [...document.querySelectorAll('.page')];
+  const limit = i => pages[i].getBoundingClientRect().bottom - 10.5 * MM;
+  let pi = 0, group = null, groupTitle = null;
+  const flow = () => pages[pi].querySelector('.flow');
+  const timeline = () => {
+    const f = flow(), last = f.lastElementChild;
+    if (last && last.classList.contains('timeline')) return last;
+    const t = document.createElement('div'); t.className = 'timeline'; f.appendChild(t); return t;
+  };
+  const over = el => el.getBoundingClientRect().bottom > limit(pi);
+  for (const blk of src) {
+    const isTitle = blk.classList.contains('sec-title');
+    const isJob = blk.tagName === 'ARTICLE';
+    if (isTitle) { groupTitle = blk; group = blk.dataset.group || null; }
+    (isJob ? timeline() : flow()).appendChild(blk);
+    if (isJob && over(blk) && pi < pages.length - 1) {
+      // intentar partir el puesto entre páginas por viñetas
+      const rest = blk.cloneNode(false); rest.classList.add('contd'); rest.classList.remove('current');
+      const ul = blk.querySelector('.bullets');
+      const restUl = ul ? ul.cloneNode(false) : null;
+      const movable = () => [...blk.querySelectorAll(':scope > .featured')].concat(ul ? [...ul.children].reverse() : []);
+      const moved = [];
+      while (over(blk)) {
+        const m = movable()[0];
+        if (!m || (ul && ul.children.length <= 1 && m.tagName === 'LI')) break;
+        moved.unshift(m); m.remove();
+      }
+      if (!over(blk) && moved.length) {
+        const head = document.createElement('div'); head.className = 'contd-head';
+        head.textContent = blk.querySelector('.job-title').textContent + ' · ' + blk.querySelector('.company b').textContent + ' (continuación)';
+        rest.appendChild(head);
+        const lis = moved.filter(m => m.tagName === 'LI'), others = moved.filter(m => m.tagName !== 'LI');
+        if (lis.length) { lis.forEach(li => restUl.appendChild(li)); rest.appendChild(restUl); }
+        others.forEach(o => rest.appendChild(o));
+        pi++;
+        const c = groupTitle.cloneNode(true);
+        c.insertAdjacentHTML('beforeend', ' <span class="cont">— continuación</span>');
+        flow().appendChild(c);
+        timeline().appendChild(rest);
+        continue;
+      }
+      // no se pudo partir: restaurar
+      moved.forEach(m => { if (m.tagName === 'LI') ul.appendChild(m); else blk.appendChild(m); });
+    }
+    if (over(blk) && pi < pages.length - 1) {
+      blk.remove();
+      // no dejar un título huérfano al pie de la página
+      const f = flow(); let orphan = null;
+      const lastEl = f.lastElementChild;
+      if (lastEl && lastEl.classList.contains('sec-title')) orphan = lastEl;
+      const t = f.querySelector('.timeline:last-child');
+      if (t && !t.children.length) t.remove();
+      pi++;
+      if (orphan) flow().appendChild(orphan);
+      else if (isJob && group === 'exp') {
+        const c = groupTitle.cloneNode(true);
+        c.insertAdjacentHTML('beforeend', ' <span class="cont">— continuación</span>');
+        flow().appendChild(c);
+      }
+      (isJob ? timeline() : flow()).appendChild(blk);
+    }
+  }
+  const n = pages.length;
+  pages.forEach((p, i) => { p.querySelector('.pg').innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b> / ${String(n).padStart(2, '0')}`; });
+  window.__paged = true;
+};
+Promise.all([...document.fonts].map(f => f.load())).then(() => document.fonts.ready).then(() => window.paginate());
+</script>
 </body>
 </html>
