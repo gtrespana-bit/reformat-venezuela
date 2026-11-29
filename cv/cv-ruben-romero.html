@@ -2,32 +2,28 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ruben Romero Ramos — Jefe de Obra · Encargado de Obra</title>
-<meta name="author" content="Ruben Romero Ramos">
+<title>Rubén Romero Ramos — Jefe de Obra · Encargado de Obra</title>
+<meta name="author" content="Rubén Romero Ramos">
 <style>
-  @font-face { font-family: "Inter"; font-weight: 300; src: url(fonts/inter-latin-300-normal.woff2) format("woff2"); }
   @font-face { font-family: "Inter"; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); }
   @font-face { font-family: "Inter"; font-weight: 400; font-style: italic; src: url(fonts/inter-latin-400-italic.woff2) format("woff2"); }
   @font-face { font-family: "Inter"; font-weight: 500; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); }
   @font-face { font-family: "Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2) format("woff2"); }
   @font-face { font-family: "Inter"; font-weight: 700; src: url(fonts/inter-latin-700-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Cormorant"; font-weight: 500; src: url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Cormorant"; font-weight: 500; font-style: italic; src: url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2"); }
-  @font-face { font-family: "Cormorant"; font-weight: 600; src: url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); }
-  @font-face { font-family: "Cormorant"; font-weight: 700; src: url(fonts/cormorant-garamond-latin-700-normal.woff2) format("woff2"); }
 
   :root {
-    --navy: #0e1b2c;
-    --navy-2: #1b2b40;
-    --ink: #1f2733;
-    --text: #3a4452;
-    --muted: #6b7584;
-    --gold: #b38b4d;
-    --gold-soft: #d9c39b;
-    --gold-ink: #8a6a35;
-    --side: #f5f2ec;
-    --line: #e4ddd0;
-    --sidebar-w: 64mm;
+    --side-bg: #18233a;
+    --side-text: #c9d1de;
+    --side-muted: #8e9ab0;
+    --side-line: rgba(255,255,255,.12);
+    --navy: #18233a;
+    --ink: #1e2633;
+    --text: #3d4654;
+    --muted: #727c8b;
+    --accent: #a8814a;      /* bronce */
+    --accent-soft: #d4b88a;
+    --line: #e3e6eb;
+    --sidebar-w: 66mm;
   }
 
   @page { size: A4; margin: 0; }
@@ -35,642 +31,376 @@
   html, body { background: #8d939b; }
   body {
     font-family: "Inter", sans-serif;
-    font-size: 8.25pt;
-    line-height: 1.43;
+    font-size: 8.35pt; line-height: 1.45; color: var(--text);
     font-variant-numeric: lining-nums;
-    color: var(--text);
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    font-feature-settings: "ss01" 0, "cv11" 1;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
 
   .page {
-    width: 210mm;
-    height: 297mm;
-    background: #fff;
-    position: relative;
-    overflow: hidden;
-    margin: 0 auto;
-    page-break-after: always;
-    break-after: page;
-    display: flex;
-    flex-direction: column;
+    width: 210mm; height: 297mm; background: #fff; margin: 0 auto; overflow: hidden;
+    display: grid; grid-template-columns: var(--sidebar-w) 1fr; position: relative;
+    page-break-after: always; break-after: page;
   }
   .page:last-child { page-break-after: auto; break-after: auto; }
   @media screen { .page { margin: 10mm auto; box-shadow: 0 10px 40px rgba(0,0,0,.25); } }
 
-  /* ---------- HEADER (page 1) ---------- */
-  .hero {
-    background: var(--navy);
-    color: #fff;
-    padding: 10mm 14mm 0 14mm;
-    position: relative;
-    flex: none;
+  /* ---------------- SIDEBAR ---------------- */
+  aside { background: var(--side-bg); color: var(--side-text); padding: 11mm 7mm 0 8mm; }
+  .photo {
+    width: 32mm; height: 32mm; border-radius: 50%; margin: 0 auto;
+    border: 0.7mm solid var(--accent); padding: 0.8mm; background: var(--side-bg);
   }
-  .hero::after { /* thin gold rule at the bottom */
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.2mm;
-    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-soft) 50%, var(--gold) 100%);
-  }
-  .hero-top { display: flex; align-items: center; gap: 8mm; }
-  .monogram {
-    width: 25mm; height: 25mm; flex: none; border-radius: 50%;
-    border: 0.45mm solid var(--gold);
-    display: flex; align-items: center; justify-content: center;
-    font-family: "Cormorant"; font-weight: 600; font-size: 25pt; letter-spacing: 1pt;
-    color: var(--gold-soft);
-    position: relative;
-  }
-  .monogram::before {
-    content: ""; position: absolute; inset: 1.4mm; border-radius: 50%;
-    border: 0.2mm solid rgba(217,195,155,.45);
-  }
-  .name {
-    font-family: "Cormorant"; font-weight: 600;
-    font-size: 31pt; line-height: 1; letter-spacing: 2pt; white-space: nowrap;
-    text-transform: uppercase; color: #fff;
-  }
-  .role {
-    margin-top: 2.6mm;
-    font-size: 9.4pt; font-weight: 600; letter-spacing: 1.22pt; text-transform: uppercase;
-    color: var(--gold-soft);
-  }
-  .tagline {
-    margin-top: 1.6mm;
-    font-family: "Cormorant"; font-style: italic; font-weight: 500;
-    font-size: 13pt; color: #c9d1dc; letter-spacing: .2pt;
-  }
-  .contact {
-    display: flex; justify-content: space-between;
-    margin-top: 6.5mm; padding: 3.2mm 0 4.4mm;
-    border-top: 0.2mm solid rgba(255,255,255,.14);
-    font-size: 8.2pt; color: #e6eaf0;
-  }
-  .contact span { display: inline-flex; align-items: center; gap: 2mm; }
-  .contact svg { width: 3.4mm; height: 3.4mm; stroke: var(--gold-soft); fill: none; stroke-width: 1.7; }
+  .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 18%; display: block; }
+  .id { text-align: center; margin-top: 4.5mm; padding-bottom: 5mm; border-bottom: 0.25mm solid var(--side-line); }
+  .id h1 { font-size: 14pt; white-space: nowrap; font-weight: 700; color: #fff; letter-spacing: .2pt; line-height: 1.2; }
+  .id p { font-size: 8.4pt; color: var(--side-text); margin-top: 1.4mm; line-height: 1.45; }
+  .id p b { color: var(--accent-soft); font-weight: 600; }
 
-  /* ---------- KPI STRIP ---------- */
-  .kpis {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    background: #fff; flex: none;
-    border-bottom: 0.25mm solid var(--line);
+  .mini-id { padding-bottom: 4mm; border-bottom: 0.25mm solid var(--side-line); }
+  .mini-id h1 { font-size: 12.5pt; font-weight: 700; color: #fff; }
+  .mini-id p { font-size: 7.8pt; color: var(--accent-soft); margin-top: .8mm; }
+
+  .s-sec { margin-top: 4.6mm; }
+  .s-title {
+    font-size: 8pt; font-weight: 700; letter-spacing: 1pt; text-transform: uppercase; color: var(--accent-soft);
+    padding-bottom: 1.6mm; margin-bottom: 2.6mm; border-bottom: 0.25mm solid var(--side-line);
   }
-  .kpi { padding: 3.4mm 4mm 3.1mm; text-align: center; position: relative; }
-  .kpi + .kpi::before { content: ""; position: absolute; left: 0; top: 4mm; bottom: 4mm; width: 0.25mm; background: var(--line); }
-  .kpi b, .running .rn, .sec-title .n, .monogram {
-    font-variant-numeric: lining-nums;
+  .s-sub { font-size: 6.9pt; font-weight: 600; letter-spacing: .8pt; text-transform: uppercase; color: var(--side-muted); margin: 2.6mm 0 1.4mm; }
+  .s-sub:first-of-type { margin-top: 0; }
+
+  .contact { list-style: none; }
+  .contact li { display: flex; align-items: center; gap: 2.4mm; font-size: 8pt; color: #e3e8f0; padding: .9mm 0; }
+  .contact svg { width: 3.3mm; height: 3.3mm; flex: none; stroke: var(--accent-soft); fill: none; stroke-width: 1.7; }
+
+  .s-list { list-style: none; }
+  .s-list li { position: relative; padding: .55mm 0 .55mm 3.2mm; font-size: 7.9pt; line-height: 1.38; color: var(--side-text); }
+  .s-list li::before { content: ""; position: absolute; left: 0; top: 2.05mm; width: 1.1mm; height: 1.1mm; border-radius: 50%; background: var(--accent); }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 1.3mm; }
+  .pills span {
+    font-size: 7.3pt; color: #e6ebf2; border: 0.25mm solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.06); border-radius: 3mm; padding: .55mm 2.2mm;
   }
-  .kpi b {
-    display: block; font-family: "Cormorant"; font-weight: 700;
-    font-size: 21pt; line-height: 1; color: var(--navy);
+  .s-note { font-size: 7.3pt; color: var(--side-muted); line-height: 1.4; margin-top: 1.8mm; }
+
+  .lang { display: flex; justify-content: space-between; align-items: center; font-size: 8pt; color: #e3e8f0; padding: .8mm 0; }
+  .lang .dots { display: flex; gap: 1mm; }
+  .lang .dots i { width: 1.8mm; height: 1.8mm; border-radius: 50%; background: rgba(255,255,255,.18); }
+  .lang .dots i.on { background: var(--accent); }
+
+  /* ---------------- MAIN ---------------- */
+  main { padding: 11mm 12mm 0 10mm; position: relative; }
+  .flow { position: relative; }
+  .h2 {
+    font-size: 11.5pt; font-weight: 700; color: var(--navy); letter-spacing: .1pt;
+    padding-bottom: 1.6mm; margin-bottom: 3.4mm; border-bottom: 0.5mm solid var(--accent);
   }
-  .kpi b em { font-style: normal; color: var(--gold); }
-  .kpi small {
-    display: block; margin-top: 1.4mm;
-    font-size: 6.6pt; font-weight: 600; letter-spacing: 0.86pt; text-transform: uppercase; color: var(--muted);
-  }
+  .h2 .cont { font-size: 8pt; font-weight: 500; color: var(--muted); }
+  .flow > .h2:not(:first-child) { margin-top: 6mm; }
 
-  /* ---------- RUNNING HEADER (pages 2+) ---------- */
-  .running {
-    flex: none; height: 15mm; background: var(--navy); color: #fff;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 14mm; position: relative;
-  }
-  .running::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 0.8mm; background: var(--gold); }
-  .running .rn { font-family: "Cormorant"; font-weight: 600; font-size: 15pt; letter-spacing: 1.6pt; text-transform: uppercase; }
-  .running .rr { font-size: 7pt; font-weight: 600; letter-spacing: 0.91pt; text-transform: uppercase; color: var(--gold-soft); }
-
-  /* ---------- BODY GRID ---------- */
-  .body { flex: 1; display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 0; }
-  aside {
-    background: var(--side);
-    padding: 7mm 6.5mm 0 9mm;
-    border-right: 0.25mm solid var(--line);
-  }
-  main { padding: 7mm 13mm 0 8mm; }
-
-  .footer {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 9mm;
-    display: grid; grid-template-columns: var(--sidebar-w) 1fr;
-    font-size: 6.6pt; letter-spacing: 0.86pt; text-transform: uppercase; color: var(--muted);
-  }
-  .footer div { display: flex; align-items: center; }
-  .footer .fl { padding-left: 9mm; }
-  .footer .fr { padding: 0 13mm 0 8mm; justify-content: space-between; border-top: 0.25mm solid var(--line); margin-left: 8mm; padding-left: 0; }
-  .footer .pg b { color: var(--gold-ink); font-weight: 700; }
-
-  /* ---------- SECTION TITLES ---------- */
-  .sec { margin-bottom: 5.2mm; }
-  .sec-title {
-    display: flex; align-items: center; gap: 3mm;
-    font-size: 8.8pt; font-weight: 700; letter-spacing: 1.14pt; text-transform: uppercase;
-    color: var(--navy); margin-bottom: 3.2mm;
-  }
-  .sec-title::after { content: ""; flex: 1; height: 0.25mm; background: linear-gradient(90deg, var(--gold), rgba(179,139,77,0)); }
-  .sec-title .n { font-family: "Cormorant"; font-size: 12pt; font-weight: 700; letter-spacing: 0; color: var(--gold); }
-
-  aside .sec { margin-bottom: 6mm; }
-  aside .sec-title { font-size: 7.4pt; letter-spacing: 0.96pt; margin-bottom: 2.8mm; }
-  aside .sec-title::after { background: var(--gold); opacity: .55; }
-
-  /* ---------- SIDEBAR CONTENT ---------- */
-  .kv { margin-bottom: 2.6mm; }
-  .kv small { display: block; font-size: 6.4pt; font-weight: 600; letter-spacing: 0.83pt; text-transform: uppercase; color: var(--gold-ink); }
-  .kv span { display: block; color: var(--ink); font-weight: 500; font-size: 8.3pt; }
-
-  .skills { list-style: none; }
-  .skills li {
-    position: relative; padding: 1.05mm 0 1.05mm 4mm; color: var(--ink); font-size: 8.1pt; line-height: 1.35;
-    border-bottom: 0.2mm dashed #ddd4c4;
-  }
-  .skills li:last-child { border-bottom: 0; }
-  .skills li::before {
-    content: ""; position: absolute; left: 0; top: 2.55mm; width: 1.5mm; height: 1.5mm;
-    background: var(--gold); transform: rotate(45deg);
-  }
-
-  .tags { display: flex; flex-wrap: wrap; gap: 1.6mm; }
-  .tags span {
-    font-size: 7.4pt; font-weight: 500; color: var(--navy);
-    border: 0.25mm solid #d6cbb6; background: #fff; border-radius: 1mm; padding: 0.8mm 2.2mm;
-  }
-
-  .lang { margin-bottom: 3.2mm; }
-  .lang .row { display: flex; justify-content: space-between; align-items: baseline; }
-  .lang b { color: var(--ink); font-weight: 600; font-size: 8.4pt; }
-  .lang i { font-style: normal; font-size: 7pt; color: var(--gold-ink); font-weight: 600; letter-spacing: .6pt; text-transform: uppercase; }
-  .dots { display: flex; gap: 1.2mm; margin-top: 1.2mm; }
-  .dots u { display: block; flex: 1; height: 1.1mm; border-radius: 1mm; background: #e2d9c8; text-decoration: none; }
-  .dots u.on { background: var(--navy); }
-  .lang p { font-size: 7.2pt; color: var(--muted); margin-top: 1mm; line-height: 1.35; }
-
-  .edu { margin-bottom: 3.4mm; }
-  .edu .yr { text-transform: uppercase; font-size: 6.8pt; font-weight: 700; letter-spacing: 0.88pt; color: var(--gold-ink); }
-  .edu b { display: block; color: var(--ink); font-weight: 600; font-size: 8.4pt; line-height: 1.3; margin-top: .5mm; }
-  .edu span { display: block; font-size: 7.4pt; color: var(--muted); line-height: 1.35; margin-top: .4mm; }
-
-  .facts { list-style: none; }
-  .facts li { display: flex; gap: 2.2mm; align-items: flex-start; padding: 1mm 0; color: var(--ink); font-size: 8pt; line-height: 1.35; }
-  .facts svg { width: 3.4mm; height: 3.4mm; flex: none; margin-top: .2mm; stroke: var(--gold); fill: none; stroke-width: 1.8; }
-
-  .quote {
-    margin-top: 2mm; padding: 4mm 4mm 4mm 4.5mm; border-left: 1mm solid var(--gold); background: var(--navy); color: #e8ecf2; border-radius: 1.2mm;
-    font-family: "Cormorant"; font-style: italic; font-weight: 500; font-size: 11pt; line-height: 1.3;
-    position: relative;
-  }
-  .quote small { display: block; margin-top: 2mm; font-family: "Inter"; font-style: normal; font-size: 6.4pt; letter-spacing: 0.83pt; text-transform: uppercase; color: var(--gold-soft); }
-
-  /* ---------- MAIN CONTENT ---------- */
-  .profile { color: var(--text); text-align: left; font-size: 8.6pt; line-height: 1.55; }
+  .profile { text-align: left; color: var(--text); line-height: 1.55; }
   .profile strong { color: var(--ink); font-weight: 600; }
 
-  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm; margin-top: 3.2mm; }
-  .pillar {
-    border: 0.25mm solid var(--line); border-left: 0.9mm solid var(--gold);
-    padding: 2mm 3mm 2.1mm; background: #fcfbf8; border-radius: 0 1mm 1mm 0;
-  }
-  .pillar b { display: block; font-size: 8.1pt; font-weight: 700; color: var(--navy); letter-spacing: .2pt; }
-  .pillar span { display: block; font-size: 7.6pt; color: var(--muted); line-height: 1.38; margin-top: .5mm; }
-
-  .timeline { position: relative; padding-left: 5.2mm; }
-  .timeline::before {
-    content: ""; position: absolute; left: 0.85mm; top: 1.5mm; bottom: 0; width: 0.3mm;
-    background: linear-gradient(var(--gold-soft), var(--line));
-  }
-  .job { position: relative; margin-bottom: 4mm; }
+  .timeline { position: relative; padding-left: 5mm; }
+  .timeline::before { content: ""; position: absolute; left: 1.05mm; top: 1.6mm; bottom: 1mm; width: 0.3mm; background: var(--line); }
+  .job { position: relative; margin-bottom: 4.1mm; }
   .job::before {
-    content: ""; position: absolute; left: -5.2mm; top: 1mm; width: 2mm; height: 2mm; border-radius: 50%;
-    background: #fff; border: 0.5mm solid var(--gold);
+    content: ""; position: absolute; left: -5mm; top: 1.05mm; width: 2.4mm; height: 2.4mm; border-radius: 50%;
+    background: var(--accent);
   }
-  .job.current::before { background: var(--gold); box-shadow: 0 0 0 0.8mm rgba(179,139,77,.22); }
-  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
-  .job-title { font-size: 10pt; font-weight: 700; color: var(--navy); line-height: 1.25; letter-spacing: .1pt; }
-  .date {
-    flex: none; font-size: 7pt; font-weight: 700; letter-spacing: 0.91pt; text-transform: uppercase;
-    color: var(--gold-ink); white-space: nowrap;
-  }
-  .company { margin-top: .5mm; font-size: 8.3pt; color: var(--ink); }
-  .company b { font-weight: 600; color: var(--gold-ink); }
-  .company .sep { color: #c3b79f; margin: 0 1.4mm; }
-  .meta {
-    display: inline-flex; flex-wrap: wrap; gap: 1.4mm; margin-top: 1.4mm;
-  }
-  .meta span {
-    font-size: 6.7pt; font-weight: 600; letter-spacing: .5pt; text-transform: uppercase; color: var(--navy-2);
-    background: #eef1f5; border-radius: .8mm; padding: .5mm 1.8mm;
-  }
-  .summary { margin-top: 1.5mm; font-style: italic; color: var(--muted); font-size: 8.1pt; line-height: 1.45; }
+  .job.contd::before { background: #fff; border: 0.4mm solid var(--line); }
+  .job-title { font-size: 9.6pt; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .company { font-size: 8.3pt; font-weight: 600; color: var(--accent); margin-top: .3mm; }
+  .when { font-size: 7.5pt; color: var(--muted); margin-top: .3mm; }
+  .when .sep { margin: 0 1.3mm; color: #c3c8d0; }
+  .summary { margin-top: 1.4mm; color: var(--text); }
   .bullets { list-style: none; margin-top: 1.5mm; }
-  .bullets li { position: relative; padding-left: 3.6mm; margin-bottom: .9mm; text-align: left; }
+  .bullets li { position: relative; padding-left: 3.4mm; margin-bottom: .8mm; }
   .bullets li::before {
-    content: ""; position: absolute; left: 0.3mm; top: 1.75mm; width: 1.25mm; height: 1.25mm; background: var(--gold);
-    transform: rotate(45deg);
+    content: ""; position: absolute; left: .2mm; top: 1.55mm;
+    border-left: 1.3mm solid var(--accent); border-top: .75mm solid transparent; border-bottom: .75mm solid transparent;
   }
   .bullets li strong { color: var(--ink); font-weight: 600; }
+  .contd-head { font-size: 7.6pt; color: var(--muted); margin-bottom: .8mm; }
 
-  .compact { margin-bottom: 3.4mm; }
-  .compact .bullets { margin-top: 1mm; }
+  .edu { margin-bottom: 3mm; }
+  .edu b { display: block; font-size: 9pt; font-weight: 700; color: var(--ink); }
+  .edu span { display: block; font-size: 8pt; color: var(--accent); font-weight: 600; margin-top: .2mm; }
+  .edu small { display: block; font-size: 7.6pt; color: var(--muted); margin-top: .2mm; }
+  .edu-grid { display: block; }
+  .edu-h { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .edu-h small { margin-top: 0; white-space: nowrap; }
 
-  .side-note {
-    border: 0.25mm solid var(--line); background: #fcfbf8; padding: 3mm 3.6mm; border-radius: 1mm; margin-top: 1mm;
+  .footer {
+    position: absolute; right: 12mm; bottom: 6mm; left: calc(var(--sidebar-w) + 10mm);
+    display: flex; justify-content: space-between; font-size: 6.8pt; color: #a0a7b2; letter-spacing: .3pt;
   }
-  .side-note .job-title { font-size: 9.4pt; }
-
-  .closing {
-    margin-top: 2mm; padding-top: 3mm; border-top: 0.25mm solid var(--line);
-    font-family: "Cormorant"; font-style: italic; font-size: 11.5pt; color: var(--navy-2); text-align: center;
-  }
-  .closing small { display:block; font-family: "Inter"; font-style: normal; font-size: 6.6pt; letter-spacing: 0.86pt; text-transform: uppercase; color: var(--muted); margin-top: 1.2mm; }
-
-  /* ---------- v2 additions ---------- */
-  .tagline { font-size: 12pt; }
-  .process { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2mm; margin-top: 3.4mm; }
-  .step {
-    position: relative; border: 0.25mm solid var(--line); background: #fcfbf8; border-radius: 1mm;
-    padding: 2.1mm 2.6mm 2.2mm 2.6mm; border-top: 0.8mm solid var(--gold);
-  }
-  .step .num { display: inline; font-family: "Cormorant"; font-weight: 700; font-size: 13pt; line-height: 1; color: var(--gold); font-variant-numeric: lining-nums; }
-  .step b { font-size: 7.9pt; font-weight: 700; color: var(--navy); margin-left: 1.2mm; letter-spacing: .2pt; }
-  .step span { display: block; font-size: 7.25pt; color: var(--muted); line-height: 1.36; margin-top: .9mm; }
-  .process-cap { font-size: 7pt; font-weight: 700; letter-spacing: .9pt; text-transform: uppercase; color: var(--gold-ink); margin-top: 3.8mm; }
-
-  .featured {
-    margin-top: 1.8mm; border: 0.25mm solid #e6dccb; border-left: 0.9mm solid var(--navy);
-    background: #f8f6f1; border-radius: 0 1mm 1mm 0; padding: 2.2mm 3mm 2.3mm;
-  }
-  .featured .lbl { font-size: 6.6pt; font-weight: 700; letter-spacing: .85pt; text-transform: uppercase; color: var(--gold-ink); }
-  .featured p { font-size: 8pt; color: var(--text); margin-top: .6mm; line-height: 1.45; }
-  .featured p strong { color: var(--ink); font-weight: 600; }
-
-  .swgroup { margin-bottom: 3.2mm; }
-  .swgroup small { display: block; font-size: 6.6pt; font-weight: 700; letter-spacing: .85pt; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 1.4mm; }
-  .tags span.strong { background: var(--navy); color: #fff; border-color: var(--navy); }
-
-  .devbox {
-    margin-top: 1mm; background: var(--navy); color: #dfe5ee; border-radius: 1.2mm; padding: 4mm 4mm 4.2mm;
-    border-left: 1mm solid var(--gold);
-  }
-  .devbox .lbl { font-size: 6.6pt; font-weight: 700; letter-spacing: .85pt; text-transform: uppercase; color: var(--gold-soft); }
-  .devbox h4 { font-family: "Cormorant"; font-weight: 600; font-size: 14pt; line-height: 1.1; color: #fff; margin: 1.2mm 0 1.6mm; }
-  .devbox p { font-size: 7.6pt; line-height: 1.45; }
-  .devbox ul { list-style: none; margin-top: 1.8mm; }
-  .devbox li { font-size: 7.4pt; line-height: 1.4; padding-left: 3mm; position: relative; margin-bottom: .6mm; }
-  .devbox li::before { content: ""; position: absolute; left: 0; top: 1.5mm; width: 1.1mm; height: 1.1mm; background: var(--gold); transform: rotate(45deg); }
-
-  main .flow > * { break-inside: avoid; }
-  .job .bullets li { margin-bottom: .75mm; }
-  .cont { font-weight: 500; letter-spacing: .4pt; color: var(--muted); text-transform: none; font-size: 7.6pt; }
-  .timeline-gap { height: 0; }
   #source { display: none; }
-  .flow > .sec-title:not(:first-child) { margin-top: 5mm; }
-  .flow > .timeline + .sec-title { margin-top: 1mm; }
-  .closing { margin-top: 5mm; }
-  .job.contd::before { background: #fff; border-color: var(--line); }
-  .contd-head { font-size: 7.4pt; font-weight: 600; color: var(--muted); letter-spacing: .3pt; margin-bottom: 1mm; }
-  .roles li { margin-bottom: 1.1mm; }
-  .roles li i { font-style: normal; color: var(--gold-ink); font-weight: 600; font-size: 7.4pt; }
 </style>
 </head>
 <body>
 
-<!-- SVG sprite -->
 <svg width="0" height="0" style="position:absolute">
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h3.5l1.8 4.6-2.3 1.5a11.5 11.5 0 0 0 6.9 6.9l1.5-2.3L21 15.5V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z" stroke-linejoin="round"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" stroke-linejoin="round"/></symbol>
   <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
-  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3h-3v-3M6 16v3H3" stroke-linejoin="round"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></symbol>
-  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" stroke-linejoin="round"/></symbol>
-  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 13.5 3 11l1.5-1.5 8 1 4-4.5a2 2 0 0 1 3 3L15 13l1 8-1.5 1.5-2.5-7.5-3 3V21l-1.5 1-1-3.5L3 17.5 4 16h3l3.5-2.5z" stroke-linejoin="round"/></symbol>
-  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2" stroke-linecap="round"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3h-3v-3M6 16v3H3" stroke-linejoin="round"/></symbol>
 </svg>
 
-
 <!-- =====================================================================
-     CONTENIDO PRINCIPAL (se reparte automáticamente entre las páginas)
+     CONTENIDO PRINCIPAL — se reparte automáticamente entre las páginas
      ===================================================================== -->
 <div id="source">
 
-  <div class="sec-title"><span class="n">01</span>Perfil profesional</div>
+  <div class="h2">Perfil profesional</div>
   <p class="profile">
     <strong>Encargado y jefe de obra con más de 20 años de experiencia</strong> en edificación, rehabilitación,
-    reformas integrales, interiorismo y acondicionamiento de locales comerciales, con formación técnica de
-    <strong>Técnico Superior en Electricidad y Electrónica</strong> y <strong>PRL 60 h</strong>. Domina el ciclo
-    completo de la obra: diagnóstico técnico, diseño de interiores y <strong>modelado 3D</strong>, <strong>mediciones y
-    presupuestos por capítulos y partidas</strong>, comparativos de ofertas y negociación con proveedores,
-    planificación, replanteos, coordinación de oficios y subcontratas, y <strong>control de calidad, costes y plazos</strong>
-    hasta la entrega. Ha dirigido equipos de <strong>hasta 20 personas</strong> en Clece, Reformas Varada y
-    Lanzarote Reformas y Instalaciones, y ha fundado dos empresas de reformas. Maneja <strong>AutoCAD, Presto y CYPE</strong>
-    y ha desarrollado su propio software de presupuestación.
+    reformas integrales, interiorismo y acondicionamiento de locales comerciales. Técnico Superior en Electricidad
+    y Electrónica con <strong>PRL 60 h</strong>. Domina el ciclo completo de la obra: diagnóstico técnico, diseño de
+    interiores y modelado 3D, <strong>mediciones y presupuestos por capítulos y partidas</strong>, comparativos de
+    ofertas y negociación con proveedores, planificación, replanteos, coordinación de oficios y subcontratas, y
+    <strong>control de calidad, costes y plazos</strong> hasta la entrega. Ha dirigido equipos de hasta 20 personas
+    y fundado dos empresas de reformas. Maneja AutoCAD, Presto y CYPE, y ha desarrollado su propio software de
+    presupuestación de obra.
   </p>
-  <div class="process-cap">Gestión integral del ciclo de obra</div>
-  <div class="process">
-    <div class="step"><span class="num">01</span><b>Diagnóstico</b><span>Toma de datos y medidas, estado de soportes, humedades e instalaciones.</span></div>
-    <div class="step"><span class="num">02</span><b>Diseño</b><span>Planos en AutoCAD, interiorismo, modelado 3D y renders para el cliente.</span></div>
-    <div class="step"><span class="num">03</span><b>Presupuesto</b><span>Mediciones y presupuesto por capítulos y partidas; análisis de precios.</span></div>
-    <div class="step"><span class="num">04</span><b>Compras</b><span>Proveedores, comparativos de ofertas, selección de materiales y acopios.</span></div>
-    <div class="step"><span class="num">05</span><b>Ejecución</b><span>Planificación (Gantt), replanteos, oficios y subcontratas, PRL.</span></div>
-    <div class="step"><span class="num">06</span><b>Entrega</b><span>Pruebas antes de cerrar, control de acabados y entrega documentada.</span></div>
-  </div>
 
-  <div class="sec-title" data-group="exp"><span class="n">02</span>Experiencia profesional</div>
+  <div class="h2" data-group="exp">Experiencia profesional</div>
 
-  <article class="job current">
-    <div class="job-head"><h3 class="job-title">Fundador · Director Técnico y Jefe de Obra</h3><span class="date">Abr 2025 – Actualidad</span></div>
-    <div class="company"><b>RemodelaT Venezuela</b><span class="sep">|</span>Carabobo y Caracas, Venezuela<span class="sep">|</span>remodelat.net</div>
-    <div class="meta"><span>Empresa propia</span><span>Equipo propio de 8 operarios</span><span>Oficios y subcontratas</span></div>
-    <p class="summary">Rehabilitación y reforma integral de viviendas de alto standing y acondicionamiento de locales comerciales: del diagnóstico técnico a la entrega con garantía por partidas.</p>
+  <article class="job">
+    <h3 class="job-title">Fundador · Director Técnico y Jefe de Obra</h3>
+    <div class="company">RemodelaT Venezuela · Reformas integrales y rehabilitación</div>
+    <div class="when">Abr 2025 – Actualidad<span class="sep">|</span>Carabobo y Caracas, Venezuela<span class="sep">|</span>Equipo propio de 8 operarios</div>
     <ul class="bullets">
+      <li><strong>Gestión integral de proyectos</strong> de rehabilitación y reforma de viviendas de alto standing y locales comerciales, desde el diagnóstico técnico hasta la entrega con garantía por partidas.</li>
       <li><strong>Diagnóstico técnico previo:</strong> toma de datos y medidas, estado de soportes, humedades, pendientes, instalaciones existentes, accesos y logística de obra.</li>
-      <li><strong>Diseño de interiores y redistribución de espacios:</strong> planos en AutoCAD, modelado 3D y renders para validar la propuesta con el cliente antes de ejecutar.</li>
-      <li><strong>Mediciones y presupuestos por capítulos y partidas</strong> (demoliciones, albañilería, fontanería, electricidad, impermeabilización, pavimentos, revestimientos y carpintería), con descripción técnica de cada unidad de obra según CTE y normas UNE-EN.</li>
-      <li><strong>Especificación de materiales según su uso</strong> (adhesivos C2 TE, morteros de rejuntado, porcelánicos, sistemas de nivelación), búsqueda de proveedores, comparativos de ofertas y negociación de precios.</li>
-      <li><strong>Planificación y organización de la obra:</strong> cronograma (Gantt), compras y acopios, protección del inmueble y zonas comunes, gestión de escombros y coordinación de oficios.</li>
-      <li><strong>Control de producción y calidad:</strong> supervisión de replanteos, plomos, niveles, pendientes, encuentros y sellados; pruebas de estanqueidad y de instalaciones antes de cerrar; registro fotográfico de fases críticas.</li>
+      <li><strong>Diseño de interiores y redistribución de espacios:</strong> planos en AutoCAD, modelado 3D y renders para validar la propuesta con el cliente.</li>
+      <li><strong>Mediciones y presupuestos por capítulos y partidas</strong> (demoliciones, albañilería, fontanería, electricidad, impermeabilización, pavimentos, revestimientos y carpintería), con descripción técnica según CTE y normas UNE-EN, elaborados con software de presupuestación de desarrollo propio.</li>
+      <li><strong>Especificación de materiales según su uso</strong> (adhesivos C2 TE, morteros, porcelánicos, sistemas de nivelación); búsqueda de proveedores, comparativos de ofertas y negociación de precios.</li>
+      <li><strong>Planificación y organización de la obra:</strong> cronograma, compras y acopios, protección del inmueble, gestión de escombros y coordinación de oficios.</li>
+      <li><strong>Control de producción y calidad:</strong> replanteos, plomos, niveles, pendientes y sellados; pruebas de estanqueidad y de instalaciones antes de cerrar; registro fotográfico de fases críticas.</li>
+      <li><strong>Obra destacada:</strong> traslado integral de cocina en vivienda unifamiliar de lujo (Guataparo, Valencia): cierre de huecos con fábrica de bloque, nuevas instalaciones eléctricas y de fontanería, ACS con energía solar térmica, autonivelante y pavimento continuo de epoxi.</li>
     </ul>
-    <div class="featured">
-      <div class="lbl">Obra destacada · Vivienda unifamiliar de lujo, Guataparo (Valencia)</div>
-      <p><strong>Traslado integral de cocina a una nueva estancia:</strong> desmontaje, cierre de huecos con fábrica de bloque de 20 cm y enfoscado, nuevo trazado de las instalaciones eléctricas y de fontanería, sustitución del termo eléctrico por ACS con <strong>energía solar térmica</strong>, nivelación con autonivelante y <strong>pavimento continuo de epoxi</strong>, estantería flotante con iluminación LED integrada y electrodomésticos integrados.</p>
-    </div>
   </article>
 
   <article class="job">
-    <div class="job-head"><h3 class="job-title">Propietario · Jefe de Obra</h3><span class="date">Dic 2022 – 2025</span></div>
-    <div class="company"><b>Reformas Lanzarote</b><span class="sep">|</span>Lanzarote, España<span class="sep">|</span>Reformas y rehabilitación</div>
-    <div class="meta"><span>Empresa propia</span><span>Dirección técnica y económica</span></div>
+    <h3 class="job-title">Propietario · Jefe de Obra</h3>
+    <div class="company">Reformas Lanzarote · Reformas y rehabilitación</div>
+    <div class="when">Dic 2022 – 2025<span class="sep">|</span>Lanzarote, España<span class="sep">|</span>Empresa propia</div>
     <ul class="bullets">
       <li><strong>Dirección técnica y económica</strong> de obras de reforma integral y rehabilitación, y gestión global de la empresa (compaginada con Clece hasta 2023).</li>
-      <li><strong>Estudio de cada actuación:</strong> visita técnica, levantamiento de medidas, diseño de la solución y documentación gráfica con planos en AutoCAD y modelos 3D.</li>
+      <li><strong>Estudio de cada actuación:</strong> visita técnica, levantamiento de medidas, diseño de la solución y planos en AutoCAD y modelos 3D.</li>
       <li><strong>Presupuestos detallados por partidas;</strong> búsqueda de proveedores, petición de ofertas y comparativos de precios para optimizar costes y margen.</li>
       <li><strong>Selección de materiales y acabados con el cliente;</strong> planificación de compras, acopios y entrada de oficios y subcontratas.</li>
-      <li><strong>Control de ejecución, calidad, costes reales frente a presupuesto y plazos</strong> hasta la recepción de la obra por el cliente.</li>
+      <li><strong>Control de ejecución, calidad, costes reales frente a presupuesto y plazos</strong> hasta la recepción de la obra.</li>
     </ul>
   </article>
 
   <article class="job">
-    <div class="job-head"><h3 class="job-title">Encargado de Obra</h3><span class="date">Ene 2022 – Abr 2023</span></div>
-    <div class="company"><b>Clece</b><span class="sep">|</span>España<span class="sep">|</span>Servicios e ingeniería</div>
+    <h3 class="job-title">Encargado de Obra</h3>
+    <div class="company">Clece · Servicios e ingeniería</div>
+    <div class="when">Ene 2022 – Abr 2023<span class="sep">|</span>España</div>
     <ul class="bullets">
       <li><strong>Organización y control de la producción:</strong> planificación de tajos, asignación de personal y seguimiento diario de la ejecución conforme a planos.</li>
-      <li><strong>Mediciones, presupuestos y propuesta de soluciones técnicas;</strong> petición y comparativa de ofertas de proveedores, selección de materiales, pedidos y control de acopios.</li>
+      <li><strong>Mediciones, presupuestos y propuesta de soluciones técnicas;</strong> comparativa de ofertas de proveedores, selección de materiales, pedidos y control de acopios.</li>
       <li><strong>Calidad, plazos y seguridad:</strong> verificación de los trabajos y cumplimiento del Plan de Seguridad y Salud y de la normativa de PRL.</li>
     </ul>
   </article>
 
   <article class="job">
-    <div class="job-head"><h3 class="job-title">Encargado de Obra</h3><span class="date">Feb 2021 – Dic 2021</span></div>
-    <div class="company"><b>Reformas Varada</b><span class="sep">|</span>España<span class="sep">|</span>Construcción</div>
-    <div class="meta"><span>Mando intermedio</span><span>11–20 personas a cargo</span><span>Reporte a Dirección General</span></div>
+    <h3 class="job-title">Encargado de Obra</h3>
+    <div class="company">Reformas Varada · Construcción</div>
+    <div class="when">Feb 2021 – Dic 2021<span class="sep">|</span>España<span class="sep">|</span>Mando intermedio · 11–20 personas a cargo</div>
     <ul class="bullets">
       <li><strong>Dirección de producción</strong> con equipos de 11 a 20 operarios y coordinación de varias subcontratas y oficios, con control diario de trabajos y personal.</li>
       <li><strong>Atención técnica al cliente final:</strong> toma de requisitos, diseño de la propuesta e interiorismo, planos de obra y diseño 3D con renderizado.</li>
-      <li><strong>Replanteos, mediciones y presupuestos de ejecución;</strong> presupuestos de materiales con comparativos de ofertas dentro del margen objetivo de la empresa.</li>
+      <li><strong>Replanteos, mediciones y presupuestos de ejecución;</strong> comparativos de ofertas de materiales dentro del margen objetivo de la empresa.</li>
       <li><strong>Gestión de compras:</strong> pedidos de material, recepción en obra y control de acopios.</li>
       <li><strong>Control de calidad y cumplimiento</strong> de plazos, normativa vigente y PRL; instalaciones y reparaciones eléctricas.</li>
     </ul>
   </article>
 
   <article class="job">
-    <div class="job-head"><h3 class="job-title">Encargado de Obra de Edificación</h3><span class="date">Sep 2019 – Oct 2020</span></div>
-    <div class="company"><b>Clece</b><span class="sep">|</span>España<span class="sep">|</span>Ingeniería</div>
-    <div class="meta"><span>Reporte a Dirección de Área</span></div>
+    <h3 class="job-title">Encargado de Obra de Edificación</h3>
+    <div class="company">Clece · Ingeniería</div>
+    <div class="when">Sep 2019 – Oct 2020<span class="sep">|</span>España<span class="sep">|</span>Reporte a Dirección de Área</div>
     <ul class="bullets">
       <li><strong>Inspección técnica de un edificio de gran superficie:</strong> diagnóstico de patologías eléctricas y estructurales y marcado de desperfectos en planos.</li>
       <li><strong>Definición de partidas de reparación, mediciones y presupuestos;</strong> comparativos de proveedores y pedidos de material dentro del margen exigido.</li>
-      <li><strong>Coordinación de subcontratas y personal de obra</strong>, con control diario de la producción y de la calidad de los trabajos.</li>
-      <li><strong>Seguimiento de plazos y PRL;</strong> reparaciones eléctricas y adecuación de las instalaciones a la normativa vigente (REBT).</li>
+      <li><strong>Coordinación de subcontratas y personal de obra</strong>, con control diario de la producción y de la calidad.</li>
+      <li><strong>Seguimiento de plazos y PRL;</strong> reparaciones eléctricas y adecuación de instalaciones a la normativa vigente (REBT).</li>
     </ul>
   </article>
 
   <article class="job">
-    <div class="job-head"><h3 class="job-title">Encargado de Obra</h3><span class="date">Dic 2017 – Dic 2020</span></div>
-    <div class="company"><b>Lanzarote Reformas y Instalaciones</b><span class="sep">|</span>Lanzarote, España<span class="sep">|</span>Reformas e instalaciones</div>
-    <div class="meta"><span>Mando intermedio</span><span>11–20 personas a cargo</span><span>Reporte a Dirección General</span></div>
+    <h3 class="job-title">Encargado de Obra</h3>
+    <div class="company">Lanzarote Reformas y Instalaciones · Reformas e instalaciones</div>
+    <div class="when">Dic 2017 – Dic 2020<span class="sep">|</span>Lanzarote, España<span class="sep">|</span>Mando intermedio · 11–20 personas a cargo</div>
     <ul class="bullets">
-      <li><strong>Estudio de obra y planificación por fases</strong> (planning), con asignación de recursos y control de plazos de ejecución.</li>
-      <li><strong>Lectura, interpretación y elaboración de planos;</strong> proyectos 3D y diseño de interiores para que el cliente visualizara el resultado final antes de empezar.</li>
-      <li><strong>Mediciones previas, de seguimiento y finales</strong> y presupuestos de ejecución; cuantificación de materiales, búsqueda de proveedores, comparativos de precios y compras.</li>
+      <li><strong>Estudio de obra y planificación por fases</strong>, con asignación de recursos y control de plazos de ejecución.</li>
+      <li><strong>Lectura, interpretación y elaboración de planos;</strong> proyectos 3D y diseño de interiores para que el cliente visualizara el resultado antes de empezar.</li>
+      <li><strong>Mediciones previas, de seguimiento y finales</strong> y presupuestos de ejecución; cuantificación de materiales, búsqueda de proveedores, comparativos y compras.</li>
       <li><strong>Dirección de equipos de trabajo</strong> y control individualizado de cada obra y de su personal.</li>
     </ul>
   </article>
 
   <article class="job">
-    <div class="job-head"><h3 class="job-title">Encargado de Mantenimiento</h3><span class="date">May 2014 – Oct 2017</span></div>
-    <div class="company"><b>Virgin Active / Nuffield Health</b><span class="sep">|</span>Edimburgo, Reino Unido<span class="sep">|</span>Centros deportivos</div>
-    <div class="meta"><span>3 años y 5 meses</span><span>Reporte a Dirección de Área</span><span>Entorno en inglés</span></div>
+    <h3 class="job-title">Encargado de Mantenimiento</h3>
+    <div class="company">Virgin Active / Nuffield Health · Centros deportivos</div>
+    <div class="when">May 2014 – Oct 2017<span class="sep">|</span>Edimburgo, Reino Unido</div>
     <ul class="bullets">
-      <li><strong>Mantenimiento integral del edificio:</strong> instalación, reparación y mantenimiento preventivo y correctivo de instalaciones eléctricas, mecánicas, ascensores, ventilación, automatización y alarmas.</li>
-      <li><strong>Instalaciones hidráulicas, piscinas y equipos:</strong> control de calidad del agua según normativa, bombas y grupos de presión, motores y transformadores mono y trifásicos.</li>
-      <li><strong>Climatización y refrigeración (HVAC)</strong>, energía solar fotovoltaica y trabajos en altura; gestión de pedidos, proveedores y stock de material.</li>
+      <li><strong>Mantenimiento preventivo y correctivo:</strong> electricidad, mecánica, ascensores y alarmas.</li>
+      <li><strong>Hidráulica y piscinas:</strong> calidad del agua, bombas, grupos de presión y motores.</li>
+      <li><strong>Climatización (HVAC)</strong>, solar fotovoltaica y trabajos en altura; pedidos y stock.</li>
     </ul>
   </article>
 
-  <article class="job compact">
-    <div class="job-head"><h3 class="job-title">Trayectoria técnica anterior</h3><span class="date">2005 – 2019</span></div>
-    <ul class="bullets roles">
-      <li><strong>Técnico de Mantenimiento Electromecánico</strong> · Apartamentos Arena Dorada · <i>jun–oct 2019</i> — mantenimiento preventivo y correctivo de instalaciones eléctricas, mecánicas, hidráulicas y piscinas.</li>
-      <li><strong>Electricista Industrial</strong> · SICE · <i>ene–jun 2019</i> — instalación y reparación del alumbrado público de Playa Honda (Lanzarote), cableado y cuadros eléctricos.</li>
-      <li><strong>Técnico y Jefe de Mantenimiento Eléctrico Industrial</strong> · FerroAtlántica · <i>2014 y 2018</i> — mantenimiento eléctrico preventivo y correctivo en planta industrial.</li>
-      <li><strong>Oficial de Albañilería</strong> · Construcciones LAN y Construcciones Joselanz · <i>2005–2010</i> — fábricas, enfoscados, solados y alicatados.</li>
+  <article class="job">
+    <h3 class="job-title">Trayectoria técnica anterior</h3>
+    <div class="when">2005 – 2019</div>
+    <ul class="bullets">
+      <li><strong>Técnico de Mantenimiento Electromecánico</strong> · Apartamentos Arena Dorada (2019): instalaciones eléctricas, mecánicas, hidráulicas y piscinas.</li>
+      <li><strong>Electricista Industrial</strong> · SICE (2019): alumbrado público de Playa Honda (Lanzarote), cableado y cuadros eléctricos.</li>
+      <li><strong>Técnico y Jefe de Mantenimiento Eléctrico Industrial</strong> · FerroAtlántica (2014 y 2018): mantenimiento eléctrico en planta industrial.</li>
+      <li><strong>Oficial de Albañilería</strong> · Construcciones LAN y Construcciones Joselanz (2005–2010): fábricas, enfoscados, solados y alicatados.</li>
     </ul>
   </article>
 
-  <div class="sec-title"><span class="n">03</span>Actividad empresarial complementaria</div>
-  <div class="side-note">
-    <div class="job-head"><h3 class="job-title">Director de Ventas, Importación y Exportación</h3><span class="date">Dic 2006 – Actualidad</span></div>
-    <div class="company"><b>JDM Import</b><span class="sep">|</span>Automoción<span class="sep">|</span>Consejo directivo</div>
+  <article class="job">
+    <h3 class="job-title">Director de Ventas, Importación y Exportación</h3>
+    <div class="company">JDM Import · Automoción (actividad complementaria)</div>
+    <div class="when">Dic 2006 – Actualidad</div>
     <ul class="bullets">
       <li>Compra de vehículos en Japón, importación, adaptación a la normativa europea y venta.</li>
     </ul>
-  </div>
+  </article>
 
+  <div class="h2">Formación</div>
+  <div class="edu-grid">
+    <div class="edu"><div class="edu-h"><b>Técnico Superior en Electricidad y Electrónica</b><small>2014 – 2017</small></div><span>Formación Profesional de Grado Superior</span></div>
+    <div class="edu"><b>Prevención de Riesgos Laborales · 60 h</b><span>Nivel básico de prevención en construcción</span></div>
+    <div class="edu"><b>Curso de HVAC</b><span>Climatización, ventilación y refrigeración</span></div>
+  </div>
 </div>
 
-<!-- ======================= PAGE 1 ======================= -->
+<!-- ======================= PÁGINA 1 ======================= -->
 <section class="page">
-  <header class="hero">
-    <div class="hero-top">
-      <div class="monogram">RR</div>
-      <div>
-        <h1 class="name">Ruben Romero Ramos</h1>
-        <div class="role">Jefe de Obra &nbsp;·&nbsp; Encargado de Obra</div>
-        <div class="tagline">Edificación · Rehabilitación · Reformas integrales · Interiorismo · Instalaciones</div>
-      </div>
+  <aside>
+    <div class="photo"><img src="assets/foto.jpg" alt="Rubén Romero Ramos"></div>
+    <div class="id">
+      <h1>Rubén Romero Ramos</h1>
+      <p><b>Jefe de Obra · Encargado de Obra</b><br>Edificación, rehabilitación y reformas integrales</p>
     </div>
-    <div class="contact">
-      <span><svg><use href="#i-phone"/></svg>660 324 404</span>
-      <span><svg><use href="#i-mail"/></svg>jdmimportuk@gmail.com</span>
-      <span><svg><use href="#i-web"/></svg>remodelat.net</span>
-      <span><svg><use href="#i-pin"/></svg>Traslado previsto a Galicia</span>
+
+    <div class="s-sec">
+      <div class="s-title">Contacto</div>
+      <ul class="contact">
+        <li><svg><use href="#i-phone"/></svg>660 324 404</li>
+        <li><svg><use href="#i-mail"/></svg>jdmimportuk@gmail.com</li>
+        <li><svg><use href="#i-web"/></svg>remodelat.net</li>
+        <li><svg><use href="#i-pin"/></svg>Traslado previsto a Galicia</li>
+        <li><svg><use href="#i-car"/></svg>Carné B · Vehículo propio</li>
+      </ul>
     </div>
-  </header>
 
-  <div class="kpis">
-    <div class="kpi"><b>20<em>+</em></b><small>Años en el sector</small></div>
-    <div class="kpi"><b>20</b><small>Personas dirigidas</small></div>
-    <div class="kpi"><b>2</b><small>Empresas de reformas propias</small></div>
-    <div class="kpi"><b>60<em> h</em></b><small>Formación en PRL</small></div>
-  </div>
+    <div class="s-sec">
+      <div class="s-title">Gestión de obra</div>
+      <ul class="s-list">
+        <li>Planificación y organización de obra</li>
+        <li>Interpretación de planos y replanteos</li>
+        <li>Mediciones y presupuestos por partidas</li>
+        <li>Análisis de precios y comparativos</li>
+        <li>Compras, proveedores y acopios</li>
+        <li>Control de costes y desviaciones</li>
+        <li>Coordinación de oficios y subcontratas</li>
+        <li>Control de calidad y pruebas</li>
+        <li>Plan de Seguridad y Salud · PRL</li>
+        <li>Diseño de interiores y materiales</li>
+      </ul>
+    </div>
 
-  <div class="body">
-    <aside>
-      <div class="sec">
-        <div class="sec-title">Gestión de obra</div>
-        <ul class="skills">
-          <li>Planificación y organización de obra</li>
-          <li>Interpretación de planos y replanteos</li>
-          <li>Mediciones y presupuestos por partidas</li>
-          <li>Análisis de precios y comparativos de ofertas</li>
-          <li>Compras, proveedores y gestión de acopios</li>
-          <li>Control de costes y desviaciones</li>
-          <li>Coordinación de oficios y subcontratas</li>
-          <li>Control de calidad y pruebas</li>
-          <li>Plan de Seguridad y Salud · PRL</li>
-          <li>Diseño de interiores y selección de materiales</li>
-        </ul>
-      </div>
+    <div class="s-sec">
+      <div class="s-title">Software</div>
+      <div class="s-sub">Diseño y planos</div>
+      <div class="pills"><span>AutoCAD 2D/3D</span><span>Modelado 3D</span><span>Renders</span></div>
+      <div class="s-sub">Mediciones y presupuestos</div>
+      <div class="pills"><span>Presto</span><span>CYPE</span><span>Excel</span></div>
+      <div class="s-sub">Planificación</div>
+      <div class="pills"><span>Diagramas de Gantt</span><span>MS Office</span></div>
+      <p class="s-note">Software de presupuestación propio, diseñado y programado por él: capítulos, partidas, precios unitarios y PDF.</p>
+    </div>
 
-      <div class="sec">
-        <div class="sec-title">Formación</div>
-        <div class="edu">
-          <div class="yr">2014 – 2017</div>
-          <b>Técnico Superior en Electricidad y Electrónica</b>
-          <span>Formación Profesional de Grado Superior</span>
-        </div>
-        <div class="edu">
-          <div class="yr">Prevención de riesgos</div>
-          <b>PRL en Construcción · 60 horas</b>
-          <span>Nivel básico de prevención</span>
-        </div>
-        <div class="edu">
-          <div class="yr">Complementaria</div>
-          <b>Curso de HVAC</b>
-          <span>Calefacción, ventilación, climatización y refrigeración</span>
-        </div>
-      </div>
-
-      <div class="sec">
-        <div class="sec-title">Idiomas</div>
-        <div class="lang">
-          <div class="row"><b>Español</b><i>Nativo</i></div>
-          <div class="dots"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></div>
-        </div>
-        <div class="lang">
-          <div class="row"><b>Inglés</b><i>Alto</i></div>
-          <div class="dots"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u><u></u></div>
-          <p>Más de 3 años trabajando en Edimburgo (Reino Unido).</p>
-        </div>
-      </div>
-    </aside>
-    <main><div class="flow"></div></main>
-  </div>
-  <div class="footer"><div class="fl">Curriculum Vitae · 2026</div><div class="fr"><span>Ruben Romero Ramos</span><span class="pg"></span></div></div>
+    <div class="s-sec">
+      <div class="s-title">Idiomas</div>
+      <div class="lang">Español<span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+      <div class="lang">Inglés · Alto<span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+    </div>
+  </aside>
+  <main><div class="flow"></div></main>
+  <div class="footer"><span>Rubén Romero Ramos · Curriculum Vitae</span><span class="pg"></span></div>
 </section>
 
-<!-- ======================= PAGE 2 ======================= -->
+<!-- ======================= PÁGINA 2 ======================= -->
 <section class="page">
-  <div class="running"><span class="rn">Ruben Romero Ramos</span><span class="rr">Jefe de Obra · Encargado de Obra</span></div>
-  <div class="body">
-    <aside>
-      <div class="sec">
-        <div class="sec-title">Software</div>
-        <div class="swgroup">
-          <small>Diseño, planos y 3D</small>
-          <div class="tags"><span class="strong">AutoCAD 2D / 3D</span><span>Modelado 3D</span><span>Renderizado</span><span>Diseño de interiores</span></div>
-        </div>
-        <div class="swgroup">
-          <small>Mediciones y presupuestos</small>
-          <div class="tags"><span class="strong">Presto</span><span class="strong">CYPE</span><span>Excel avanzado</span><span>Software propio</span></div>
-        </div>
-        <div class="swgroup">
-          <small>Planificación y gestión</small>
-          <div class="tags"><span>Diagramas de Gantt</span><span>Microsoft Office</span></div>
-        </div>
-      </div>
+  <aside>
+    <div class="mini-id"><h1>Rubén Romero Ramos</h1><p>Jefe de Obra · Encargado de Obra</p></div>
 
-      <div class="sec">
-        <div class="sec-title">Competencias técnicas</div>
-        <ul class="skills">
-          <li>Albañilería, solados, alicatados y acabados</li>
-          <li>Impermeabilización y pruebas de estanqueidad</li>
-          <li>Instalaciones eléctricas de baja tensión (REBT)</li>
-          <li>Cuadros eléctricos y alumbrado</li>
-          <li>Fontanería, saneamiento y ACS</li>
-          <li>Climatización, ventilación y refrigeración (HVAC)</li>
-          <li>Energía solar fotovoltaica y térmica</li>
-          <li>Motores, transformadores y grupos de presión</li>
-          <li>Alarmas y automatización</li>
-          <li>Mantenimiento preventivo y correctivo</li>
-          <li>Trabajos en altura</li>
-        </ul>
-      </div>
-
-      <div class="sec">
-        <div class="sec-title">Sectores</div>
-        <div class="tags">
-          <span>Edificación</span><span>Rehabilitación</span><span>Reformas integrales</span><span>Interiorismo</span>
-          <span>Locales comerciales</span><span>Residencial de alto standing</span><span>Industria</span>
-          <span>Alumbrado público</span><span>Hoteles y apartamentos</span><span>Centros deportivos</span>
-        </div>
-      </div>
-    </aside>
-    <main><div class="flow"></div></main>
-  </div>
-  <div class="footer"><div class="fl">Curriculum Vitae · 2026</div><div class="fr"><span>Ruben Romero Ramos</span><span class="pg"></span></div></div>
+    <div class="s-sec">
+      <div class="s-title">Competencias técnicas</div>
+      <ul class="s-list">
+        <li>Albañilería, solados, alicatados y acabados</li>
+        <li>Impermeabilización y pruebas de estanqueidad</li>
+        <li>Instalaciones eléctricas de BT (REBT)</li>
+        <li>Cuadros eléctricos y alumbrado</li>
+        <li>Fontanería, saneamiento y ACS</li>
+        <li>Climatización y ventilación (HVAC)</li>
+        <li>Energía solar fotovoltaica y térmica</li>
+        <li>Motores, transformadores y grupos de presión</li>
+        <li>Mantenimiento preventivo y correctivo</li>
+        <li>Trabajos en altura</li>
+      </ul>
+    </div>
+    <div class="s-sec">
+      <div class="s-title">Normativa</div>
+      <ul class="s-list">
+        <li>CTE · Código Técnico de la Edificación</li>
+        <li>REBT · Baja Tensión</li>
+        <li>RD 1627/1997 · Seguridad y salud en obras</li>
+        <li>Ley 31/1995 de PRL</li>
+        <li>Normas UNE-EN de materiales</li>
+      </ul>
+    </div>
+  </aside>
+  <main><div class="flow"></div></main>
+  <div class="footer"><span>Rubén Romero Ramos · Curriculum Vitae</span><span class="pg"></span></div>
 </section>
 
-<!-- ======================= PAGE 3 ======================= -->
+<!-- ======================= PÁGINA 3 ======================= -->
 <section class="page">
-  <div class="running"><span class="rn">Ruben Romero Ramos</span><span class="rr">Jefe de Obra · Encargado de Obra</span></div>
-  <div class="body">
-    <aside>
-      <div class="devbox">
-        <div class="lbl">Desarrollo propio</div>
-        <h4>Software de presupuestación de obra</h4>
-        <p>Herramienta diseñada y programada íntegramente por él, que utiliza a diario para presupuestar sus obras.</p>
-        <ul>
-          <li>Presupuestos por capítulos y partidas</li>
-          <li>Descripciones técnicas normalizadas por unidad de obra</li>
-          <li>Unidades de medida, precios unitarios y base de materiales</li>
-          <li>Emisión automática del presupuesto en PDF</li>
-        </ul>
-      </div>
-
-      <div class="sec" style="margin-top:6mm">
-        <div class="sec-title">Normativa de referencia</div>
-        <ul class="skills">
-          <li>CTE · Código Técnico de la Edificación</li>
-          <li>REBT · Reglamento Electrotécnico de Baja Tensión</li>
-          <li>RD 1627/1997 · Seguridad y salud en obras</li>
-          <li>Ley 31/1995 de Prevención de Riesgos Laborales</li>
-          <li>Normas UNE-EN de materiales y colocación</li>
-        </ul>
-      </div>
-
-      <div class="sec">
-        <div class="sec-title">Otros datos</div>
-        <ul class="facts">
-          <li><svg><use href="#i-car"/></svg>Carné de conducir B y vehículo propio</li>
-          <li><svg><use href="#i-flag"/></svg>Nacionalidad española · Permiso de trabajo UE</li>
-          <li><svg><use href="#i-brief"/></svg>Posibilidad de trabajar como autónomo</li>
-          <li><svg><use href="#i-plane"/></svg>Disponibilidad para viajar</li>
-          <li><svg><use href="#i-pin"/></svg>Traslado previsto a Galicia</li>
-          <li><svg><use href="#i-clock"/></svg>Jornada completa · Incorporación a convenir</li>
-        </ul>
-      </div>
-    </aside>
-    <main><div class="flow"></div></main>
-  </div>
-  <div class="footer"><div class="fl">Curriculum Vitae · 2026</div><div class="fr"><span>Ruben Romero Ramos</span><span class="pg"></span></div></div>
+  <aside>
+    <div class="mini-id"><h1>Rubén Romero Ramos</h1><p>Jefe de Obra · Encargado de Obra</p></div>
+    <div class="s-sec">
+      <div class="s-title">Otros datos</div>
+      <ul class="s-list">
+        <li>Nacionalidad española · Permiso UE</li>
+        <li>Posibilidad de trabajar como autónomo</li>
+        <li>Disponibilidad para viajar</li>
+        <li>Jornada completa · Incorporación a convenir</li>
+      </ul>
+    </div>
+  </aside>
+  <main><div class="flow"></div></main>
+  <div class="footer"><span>Rubén Romero Ramos · Curriculum Vitae</span><span class="pg"></span></div>
 </section>
 
 <script>
-/* Paginación: reparte los bloques de #source entre las columnas principales sin cortar ningún puesto. */
+/* Reparte los bloques de #source entre las columnas principales.
+   Los puestos se pueden partir por viñetas; las páginas vacías se eliminan. */
 window.paginate = function () {
   const MM = 96 / 25.4;
   const src = [...document.getElementById('source').children];
-  const pages = [...document.querySelectorAll('.page')];
-  const limit = i => pages[i].getBoundingClientRect().bottom - 10.5 * MM;
+  let pages = [...document.querySelectorAll('.page')];
+  const limit = i => pages[i].getBoundingClientRect().bottom - 11 * MM;
   let pi = 0, group = null, groupTitle = null;
   const flow = () => pages[pi].querySelector('.flow');
   const timeline = () => {
@@ -679,63 +409,51 @@ window.paginate = function () {
     const t = document.createElement('div'); t.className = 'timeline'; f.appendChild(t); return t;
   };
   const over = el => el.getBoundingClientRect().bottom > limit(pi);
+  const contTitle = () => {
+    const c = groupTitle.cloneNode(true);
+    c.insertAdjacentHTML('beforeend', ' <span class="cont">(continuación)</span>');
+    flow().appendChild(c);
+  };
   for (const blk of src) {
-    const isTitle = blk.classList.contains('sec-title');
+    const isTitle = blk.classList.contains('h2');
     const isJob = blk.tagName === 'ARTICLE';
     if (isTitle) { groupTitle = blk; group = blk.dataset.group || null; }
     (isJob ? timeline() : flow()).appendChild(blk);
-    if (isJob && over(blk) && pi < pages.length - 1) {
-      // intentar partir el puesto entre páginas por viñetas
-      const rest = blk.cloneNode(false); rest.classList.add('contd'); rest.classList.remove('current');
+
+    if (isJob && over(blk) && pi < pages.length - 1 && (blk.querySelector('.bullets')||{children:[]}).children.length >= 5) {
       const ul = blk.querySelector('.bullets');
-      const restUl = ul ? ul.cloneNode(false) : null;
-      const movable = () => [...blk.querySelectorAll(':scope > .featured')].concat(ul ? [...ul.children].reverse() : []);
       const moved = [];
-      while (over(blk)) {
-        const m = movable()[0];
-        if (!m || (ul && ul.children.length <= 1 && m.tagName === 'LI')) break;
-        moved.unshift(m); m.remove();
-      }
+      while (over(blk) && ul && ul.children.length > 1) { const li = ul.lastElementChild; moved.unshift(li); li.remove(); }
       if (!over(blk) && moved.length) {
-        const head = document.createElement('div'); head.className = 'contd-head';
-        head.textContent = blk.querySelector('.job-title').textContent + ' · ' + blk.querySelector('.company b').textContent + ' (continuación)';
-        rest.appendChild(head);
-        const lis = moved.filter(m => m.tagName === 'LI'), others = moved.filter(m => m.tagName !== 'LI');
-        if (lis.length) { lis.forEach(li => restUl.appendChild(li)); rest.appendChild(restUl); }
-        others.forEach(o => rest.appendChild(o));
-        pi++;
-        const c = groupTitle.cloneNode(true);
-        c.insertAdjacentHTML('beforeend', ' <span class="cont">— continuación</span>');
-        flow().appendChild(c);
-        timeline().appendChild(rest);
+        const rest = document.createElement('article'); rest.className = 'job contd';
+        rest.innerHTML = `<div class="contd-head">${blk.querySelector('.job-title').textContent} · ${(blk.querySelector('.company')||{}).textContent||''} (continuación)</div>`;
+        const r = ul.cloneNode(false); moved.forEach(li => r.appendChild(li)); rest.appendChild(r);
+        pi++; contTitle(); timeline().appendChild(rest);
         continue;
       }
-      // no se pudo partir: restaurar
-      moved.forEach(m => { if (m.tagName === 'LI') ul.appendChild(m); else blk.appendChild(m); });
+      moved.forEach(li => ul.appendChild(li));
     }
     if (over(blk) && pi < pages.length - 1) {
       blk.remove();
-      // no dejar un título huérfano al pie de la página
-      const f = flow(); let orphan = null;
-      const lastEl = f.lastElementChild;
-      if (lastEl && lastEl.classList.contains('sec-title')) orphan = lastEl;
-      const t = f.querySelector('.timeline:last-child');
-      if (t && !t.children.length) t.remove();
+      const f = flow(); const lastEl = f.lastElementChild;
+      const orphan = lastEl && lastEl.classList.contains('h2') ? lastEl : null;
+      const t = f.querySelector('.timeline:last-child'); if (t && !t.children.length) t.remove();
       pi++;
       if (orphan) flow().appendChild(orphan);
-      else if (isJob && group === 'exp') {
-        const c = groupTitle.cloneNode(true);
-        c.insertAdjacentHTML('beforeend', ' <span class="cont">— continuación</span>');
-        flow().appendChild(c);
-      }
+      else if (isJob && group === 'exp') contTitle();
       (isJob ? timeline() : flow()).appendChild(blk);
     }
   }
+  pages.forEach(p => { if (!p.querySelector('.flow').children.length) p.remove(); });
+  pages = [...document.querySelectorAll('.page')];
   const n = pages.length;
-  pages.forEach((p, i) => { p.querySelector('.pg').innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b> / ${String(n).padStart(2, '0')}`; });
+  pages.forEach((p, i) => { p.querySelector('.pg').textContent = `${i + 1} / ${n}`; });
   window.__paged = true;
 };
-Promise.all([...document.fonts].map(f => f.load())).then(() => document.fonts.ready).then(() => window.paginate());
+Promise.all([...document.fonts].map(f => f.load()))
+  .then(() => document.fonts.ready)
+  .then(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))))
+  .then(() => window.paginate());
 </script>
 </body>
 </html>

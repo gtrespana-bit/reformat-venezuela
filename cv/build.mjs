@@ -41,7 +41,7 @@ const overflow = await page.evaluate(() =>
     const cols = [...p.querySelectorAll('aside, main .flow')];
     return cols.map(c => {
       const last = (c.classList.contains('flow') ? c : c.lastElementChild)?.getBoundingClientRect();
-      return { page: i + 1, col: c.tagName, freeMm: last ? +(((r.bottom - 10.5 * 3.7795) - last.bottom) / 3.7795).toFixed(1) : null };
+      return { page: i + 1, col: c.tagName, freeMm: last ? +(((r.bottom - 11 * 3.7795) - last.bottom) / 3.7795).toFixed(1) : null };
     });
   }).flat()
 );
@@ -56,6 +56,7 @@ console.log('PDF ->', out);
 if (preview) {
   await page.setViewport({ width: 794, height: 1123, deviceScaleFactor: 1.6 });
   const pages = await page.$$('.page');
+  fs.rmSync(path.join(dir, '.preview'), { recursive: true, force: true });
   fs.mkdirSync(path.join(dir, '.preview'), { recursive: true });
   for (let i = 0; i < pages.length; i++) {
     await pages[i].screenshot({ path: path.join(dir, '.preview', `p${i + 1}.png`) });
